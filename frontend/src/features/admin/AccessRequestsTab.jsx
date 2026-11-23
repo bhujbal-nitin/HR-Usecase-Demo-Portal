@@ -126,7 +126,7 @@ export default function AccessRequestsTab() {
               <i className="fa-solid fa-clock-rotate-left" style={{ color: 'var(--accent-primary)' }}></i> Login access
             </label>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', marginBottom: '0.65rem' }}>
-              {[['days', 'Days from first login (default 13 days)'], ['date', 'Up to a fixed date'], ['lifetime', 'Lifetime access']].map(([value, text]) => (
+              {[['days', 'Days from first login (default 13 days)'], ['date', 'Up to a fixed date'], ['lifetime', 'Permanent access']].map(([value, text]) => (
                 <label key={value} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', cursor: 'pointer', fontSize: '0.9rem' }}>
                   <input type="radio" name="ar-accessType" checked={approving.accessType === value} onChange={() => setApproving((a) => ({ ...a, accessType: value }))} />
                   <span>{text}</span>

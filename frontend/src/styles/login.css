@@ -62,6 +62,9 @@
 .admin-note { color: var(--text-muted); font-size: 0.85rem; margin: 0.25rem 0; }
 .admin-sub, .admin-you { color: var(--text-muted); font-size: 0.78rem; }
 .admin-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+/* In a table, the cell must stay a table cell, or its row line does not line up with the other cells */
+td.admin-actions { display: table-cell; vertical-align: middle; }
+td.admin-actions > .btn { margin: 0.15rem 0.5rem 0.15rem 0; }
 .admin-actions .btn, .data-table td .btn { padding: 0.3rem 0.7rem; font-size: 0.8rem; }
 .admin-reset { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1rem; }
 .admin-reset .form-control { max-width: 260px; }
@@ -74,3 +77,11 @@
 .sidebar-signout:hover { border-color: var(--accent-rose); color: var(--accent-rose); }
 .sidebar-collapsed .sidebar-user strong, .sidebar-collapsed .sidebar-signout span { display: none; }
 .sidebar-collapsed .sidebar-user { justify-content: center; flex-direction: column; }
+
+/* Red round count on the Admin 'Access requests' tab */
+.admin-count-badge { display: inline-grid; place-items: center; min-width: 1.4rem; height: 1.4rem; margin-left: 0.45rem; padding: 0 0.4rem; border-radius: 999px; background: var(--accent-rose, #ef4444); color: #fff; font-size: 0.8rem; font-weight: 800; line-height: 1; box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25); }
+/* The signed-in user's remaining access, under their name in the sidebar */
+.sidebar-access { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.35rem; padding: 0 0.25rem; font-size: 0.78rem; color: var(--text-muted); }
+.sidebar-access.is-soon { color: var(--accent-amber, #d97706); font-weight: 600; }
+.sidebar-access.is-expired { color: var(--accent-rose); font-weight: 600; }
+.sidebar-collapsed .sidebar-access span { display: none; }

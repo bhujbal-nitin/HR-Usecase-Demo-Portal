@@ -158,7 +158,7 @@ class AuthService:
         if not self._enabled:
             return {"authEnabled": False, "authenticated": True, "username": None, "fullName": None, "role": None}
         username = self.user_for(token)
-        full_name, role, must_change = None, None, False
+        full_name, role, must_change, access = None, None, False, {}
         if username:
             try:
                 user = self._users.get(username)
@@ -170,4 +170,10 @@ class AuthService:
                 full_name = (user.full_name if user else "") or None
                 role = user.role if user else None
                 must_change = bool(user and user.must_change_password)
-        return {"authEnabled": True, "authenticated": bool(username), "username": username, "fullName": full_name, "role": role, "mustChangePassword": must_change}
+                if user is not None:
+                    access = {
+                        "accessType": user.access_type or "lifetime", "accessDays": user.access_days, "isExpired": user.is_expired,
+                        "firstLoginAt": user.first_login_at.isoformat() if user.first_login_at else None,
+                        "expiresAt": user.expires_at.isoformat() if user.expires_at else None,
+                    }
+        return {"authEnabled": True, "authenticated": bool(username), "username": username, "fullName": full_name, "role": role, "mustChangePassword": must_change, **access}

@@ -37,7 +37,7 @@ export default function AdminPage() {
         {TABS.map(({ id, label, icon }) => (
           <button key={id} type="button" role="tab" aria-selected={tab === id} className={`btn ${tab === id ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setTab(id)}>
             <i className={`fa-solid ${icon}`}></i> {label}
-            {id === 'requests' && waiting > 0 && <span className="tab-badge" style={{ marginLeft: '0.4rem' }}>{waiting}</span>}
+            {id === 'requests' && waiting > 0 && <span className="admin-count-badge" aria-label={`${waiting} waiting`}>{waiting}</span>}
           </button>
         ))}
       </div>

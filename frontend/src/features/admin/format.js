@@ -6,13 +6,13 @@ export const ROLE_LABEL = { admin: 'Admin', user: 'Normal user' };
 export function formatAccess(user) {
   if (!user) return { label: '—', sub: '', type: 'none', isExpired: false };
   if (user.accessType === 'lifetime') {
-    return { label: 'Lifetime', sub: 'Perpetual access', type: 'lifetime', isExpired: false };
+    return { label: 'Permanent access', sub: 'No end date', type: 'lifetime', isExpired: false };
   }
   if (user.accessType === 'days') {
     if (!user.firstLoginAt) {
       return {
-        label: `${user.accessDays || 10} days`,
-        sub: 'Pending 1st login',
+        label: `${user.accessDays || 10} days (starts at first sign-in)`,
+        sub: '',
         type: 'pending_days',
         isExpired: false,
       };
@@ -34,6 +34,7 @@ export function formatAccess(user) {
       sub: `Until ${formatDateOnly(user.expiresAt)}`,
       type: 'active_days',
       isExpired: false,
+      soon: diffDays <= 3,
     };
   }
   if (user.accessType === 'date') {
@@ -54,8 +55,9 @@ export function formatAccess(user) {
       sub: `Until ${formatDateOnly(user.expiresAt)}`,
       type: 'active_date',
       isExpired: false,
+      soon: diffDays <= 3,
     };
   }
-  return { label: 'Lifetime', sub: 'Perpetual access', type: 'lifetime', isExpired: false };
+  return { label: 'Permanent access', sub: 'No end date', type: 'lifetime', isExpired: false };
 }
 

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useEmployees } from '../../context/EmployeesContext';
+import { formatAccess } from '../../features/admin/format';
 import usePendingRequests from '../../features/admin/usePendingRequests';
 import ChangePasswordDialog from './ChangePasswordDialog';
 
@@ -57,7 +58,9 @@ function engineStatus(health, backendUp) {
 export default function Sidebar({ open, onNavigate, health, backendUp }) {
   const navigate = useNavigate();
   const { employees } = useEmployees();
-  const { authEnabled, username, fullName, role, logout } = useAuth();
+  const auth = useAuth();
+  const { authEnabled, username, fullName, role, logout } = auth;
+  const myAccess = authEnabled && auth.accessType ? formatAccess(auth) : null;
   const [changingPassword, setChangingPassword] = useState(false);
   const pending = employees.filter((e) => e.status === 'Pending Review').length;
   const engine = engineStatus(health, backendUp);
@@ -138,6 +141,12 @@ export default function Sidebar({ open, onNavigate, health, backendUp }) {
             <button type="button" className="sidebar-signout" onClick={logout} title="Sign out" aria-label="Sign out">
               <i className="fa-solid fa-right-from-bracket"></i> <span>Sign out</span>
             </button>
+          </div>
+        )}
+        {myAccess && (
+          <div className={`sidebar-access${myAccess.isExpired ? ' is-expired' : myAccess.soon ? ' is-soon' : ''}`} title="How long you can keep signing in to the portal">
+            <i className={`fa-solid ${myAccess.type === 'lifetime' ? 'fa-infinity' : 'fa-clock'}`} aria-hidden="true"></i>
+            <span>{myAccess.type === 'lifetime' ? 'Permanent access' : `Access: ${myAccess.label}`}</span>
           </div>
         )}
       </div>

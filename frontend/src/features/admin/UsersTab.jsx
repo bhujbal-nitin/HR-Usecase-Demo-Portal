@@ -200,7 +200,7 @@ export default function UsersTab() {
                 checked={form.accessType === 'lifetime'}
                 onChange={() => setForm((f) => ({ ...f, accessType: 'lifetime' }))}
               />
-              <span>Lifetime access</span>
+              <span>Permanent access</span>
             </label>
           </div>
 
@@ -258,7 +258,7 @@ export default function UsersTab() {
 
           {form.accessType === 'lifetime' && (
             <p className="admin-note" style={{ margin: 0, color: 'var(--accent-emerald)', fontSize: '0.85rem' }}>
-              <i className="fa-solid fa-infinity"></i> User will have continuous, perpetual access until manually deactivated or changed.
+              <i className="fa-solid fa-infinity"></i> User will have permanent access until manually deactivated or changed.
             </p>
           )}
         </div>
@@ -327,7 +327,7 @@ export default function UsersTab() {
                           {access.type === 'active_days' && <i className="fa-solid fa-clock" style={{ color: 'var(--accent-primary)' }}></i>}
                           {access.type === 'active_date' && <i className="fa-solid fa-calendar-day" style={{ color: 'var(--accent-primary)' }}></i>}
                           {access.type === 'expired' && <i className="fa-solid fa-triangle-exclamation" style={{ color: 'var(--accent-rose)' }}></i>}
-                          <strong style={{ fontSize: '0.85rem', color: access.isExpired ? 'var(--accent-rose)' : 'inherit' }}>
+                          <strong style={{ fontSize: '0.85rem', color: access.isExpired ? 'var(--accent-rose)' : access.soon ? 'var(--accent-amber)' : 'inherit' }}>
                             {access.label}
                           </strong>
                         </div>
@@ -414,7 +414,7 @@ export default function UsersTab() {
                 checked={editingAccess.accessType === 'lifetime'}
                 onChange={() => setEditingAccess((prev) => ({ ...prev, accessType: 'lifetime' }))}
               />
-              <span>Lifetime access (No expiration)</span>
+              <span>Permanent access (no expiration)</span>
             </label>
           </div>
 
@@ -472,7 +472,7 @@ export default function UsersTab() {
           {editingAccess.accessType === 'lifetime' && (
             <div style={{ marginBottom: '1rem', background: 'var(--bg-main)', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
               <p className="admin-note" style={{ margin: 0, color: 'var(--accent-emerald)', fontSize: '0.85rem' }}>
-                <i className="fa-solid fa-infinity"></i> Granting lifetime access will clear any expiration limits.
+                <i className="fa-solid fa-infinity"></i> Granting permanent access will clear any expiration limits.
               </p>
             </div>
           )}
