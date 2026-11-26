@@ -1,6 +1,192 @@
 {
   "claims": [
     {
+      "id": "RC-895587",
+      "employeeId": "AE-368883",
+      "fullName": "Pooja Kapoor",
+      "workEmail": "pooja.kapoor@automationedge.ai",
+      "department": "Engineering",
+      "jobTitle": "Senior Machine Learning Specialist",
+      "manager": "Amit Deshmukh (VP of Engineering)",
+      "items": [
+        {
+          "fileName": "Lotus_Residency_Hotel_Bill.pdf",
+          "expenseType": "Stay",
+          "date": "2026-10-24",
+          "amount": 7168.0,
+          "vendor": "Hotel Lotus Residency",
+          "withinPolicy": false,
+          "approved": true
+        }
+      ],
+      "totalAmount": 7168.0,
+      "approvedTotal": 7168.0,
+      "status": "Approved",
+      "submittedAt": "2026-11-17T07:43:07.703581",
+      "decidedAt": "2026-11-17T07:43:44.190447",
+      "applied": true,
+      "appliedAt": "2026-11-17T07:44:02.962666",
+      "orangeHrmId": 6,
+      "orangeHrmUrl": "https://min-song-rapid-blocked.trycloudflare.com/orangehrm/web/index.php/claim/assignClaim/id/6",
+      "expensesRecorded": 1
+    },
+    {
+      "id": "RC-149847",
+      "employeeId": "AE-368883",
+      "fullName": "Pooja Kapoor",
+      "workEmail": "pooja.kapoor@automationedge.ai",
+      "department": "Engineering",
+      "jobTitle": "Senior Machine Learning Specialist",
+      "manager": "Amit Deshmukh (VP of Engineering)",
+      "items": [
+        {
+          "fileName": "Lotus_Residency_Hotel_Bill.pdf",
+          "expenseType": "Stay",
+          "date": "2026-10-24",
+          "amount": 7168.0,
+          "vendor": "Hotel Lotus Residency",
+          "withinPolicy": false,
+          "approved": true
+        }
+      ],
+      "totalAmount": 7168.0,
+      "approvedTotal": 7168.0,
+      "status": "Approved",
+      "submittedAt": "2026-11-17T05:40:51.306141",
+      "decidedAt": "2026-11-17T05:41:34.230097",
+      "applied": true,
+      "appliedAt": "2026-11-17T05:42:00.178742",
+      "orangeHrmId": 5,
+      "orangeHrmUrl": "https://min-song-rapid-blocked.trycloudflare.com/orangehrm/web/index.php/claim/assignClaim/id/5",
+      "expensesRecorded": 1
+    },
+    {
+      "id": "RC-256636",
+      "employeeId": "AE-614981",
+      "fullName": "Kavita Khanna",
+      "workEmail": "kavita.khanna@automationedge.ai",
+      "department": "Engineering",
+      "jobTitle": "Senior Machine Learning Specialist",
+      "manager": "Amit Deshmukh (VP of Engineering)",
+      "items": [
+        {
+          "fileName": "spice_route_restaurant_bill.pdf",
+          "expenseType": "Food",
+          "date": "2026-11-13",
+          "amount": 1860.0,
+          "vendor": "Spice Route Restaurant",
+          "withinPolicy": true,
+          "approved": null
+        },
+        {
+          "fileName": "ola_ride_receipt.pdf",
+          "expenseType": "Travel",
+          "date": "2026-11-14",
+          "amount": 642.0,
+          "vendor": "Ola Cabs",
+          "withinPolicy": true,
+          "approved": null
+        },
+        {
+          "fileName": "hotel_sunrise_invoice.pdf",
+          "expenseType": "Stay",
+          "date": "2026-11-10",
+          "amount": 7400.0,
+          "vendor": "Hotel Sunrise Residency",
+          "withinPolicy": false,
+          "approved": null
+        }
+      ],
+      "totalAmount": 9902.0,
+      "approvedTotal": null,
+      "status": "Pending Approval",
+      "submittedAt": "2026-11-16T10:17:40.088805",
+      "decidedAt": null,
+      "applied": false,
+      "appliedAt": null,
+      "orangeHrmId": null,
+      "orangeHrmUrl": null,
+      "expensesRecorded": 0
+    },
+    {
+      "id": "RC-686728",
+      "employeeId": "AE-614981",
+      "fullName": "Kavita Khanna",
+      "workEmail": "kavita.khanna@automationedge.ai",
+      "department": "Engineering",
+      "jobTitle": "Senior Machine Learning Specialist",
+      "manager": "Amit Deshmukh (VP of Engineering)",
+      "items": [
+        {
+          "fileName": "Lotus_Residency_Hotel_Bill.pdf",
+          "expenseType": "Stay",
+          "date": "2026-10-24",
+          "amount": 7168.0,
+          "vendor": "Hotel Lotus Residency",
+          "withinPolicy": false,
+          "approved": true
+        }
+      ],
+      "totalAmount": 7168.0,
+      "approvedTotal": 7168.0,
+      "status": "Approved",
+      "submittedAt": "2026-11-16T08:25:25.028577",
+      "decidedAt": "2026-11-16T08:25:57.676171",
+      "applied": true,
+      "appliedAt": "2026-11-16T08:26:11.716187",
+      "orangeHrmId": 3,
+      "orangeHrmUrl": "https://min-song-rapid-blocked.trycloudflare.com/orangehrm/web/index.php/claim/assignClaim/id/3",
+      "expensesRecorded": 1
+    },
+    {
+      "id": "RC-660390",
+      "employeeId": "AE-990329",
+      "fullName": "Pankaj Mane",
+      "workEmail": "pankaj.mane@automationedge.ai",
+      "department": "Cybersecurity",
+      "jobTitle": "Enterprise Security Architect",
+      "manager": "Vikram Malhotra (CISO)",
+      "items": [
+        {
+          "fileName": "spice_route_restaurant_bill.pdf",
+          "expenseType": "Food",
+          "date": "2026-11-10",
+          "amount": 1860.0,
+          "vendor": "Spice Route Restaurant",
+          "withinPolicy": true,
+          "approved": true
+        },
+        {
+          "fileName": "ola_ride_receipt.pdf",
+          "expenseType": "Travel",
+          "date": "2026-11-11",
+          "amount": 642.0,
+          "vendor": "Ola Cabs",
+          "withinPolicy": true,
+          "approved": true
+        },
+        {
+          "fileName": "hotel_sunrise_invoice.pdf",
+          "expenseType": "Stay",
+          "date": "2026-11-07",
+          "amount": 7400.0,
+          "vendor": "Hotel Sunrise Residency",
+          "withinPolicy": false,
+          "approved": false
+        }
+      ],
+      "totalAmount": 9902.0,
+      "approvedTotal": 2502.0,
+      "status": "Approved",
+      "submittedAt": "2026-11-13T11:07:17.033063",
+      "decidedAt": "2026-11-13T11:08:26.425396",
+      "applied": true,
+      "appliedAt": "2026-11-13T11:08:47.739666",
+      "orangeHrmId": 1,
+      "orangeHrmUrl": "https://min-song-rapid-blocked.trycloudflare.com/orangehrm/web/index.php/claim/assignClaim/id/1",
+      "expensesRecorded": 2
+    },
+    {
       "id": "RC-829199",
       "employeeId": "AE-299597",
       "fullName": "Rohit Jindal",

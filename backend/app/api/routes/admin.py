@@ -112,11 +112,12 @@ def usage_summary(container: ContainerDep, days: Annotated[int | None, Query(ge=
 def usage_history(
     container: ContainerDep,
     username: str | None = None,
+    q: Annotated[str | None, Query(max_length=100)] = None,
     limit: Annotated[int, Query(ge=1, le=200)] = 50,
     offset: Annotated[int, Query(ge=0)] = 0,
 ) -> dict:
     """Every AI call, newest first; ``username`` narrows it to one user."""
-    return container.user_admin.usage_history(username or None, limit, offset)
+    return container.user_admin.usage_history(username or None, limit, offset, (q or '').strip() or None)
 
 
 @router.get("/demo-runs")
@@ -124,8 +125,9 @@ def demo_runs(
     container: ContainerDep,
     username: str | None = None,
     agent: str | None = None,
+    q: Annotated[str | None, Query(max_length=100)] = None,
     limit: Annotated[int, Query(ge=1, le=200)] = 50,
     offset: Annotated[int, Query(ge=0)] = 0,
 ) -> dict:
     """Every demo run, newest first; ``username`` and ``agent`` narrow it."""
-    return container.demo_runs.history(username or None, agent or None, limit, offset)
+    return container.demo_runs.history(username or None, agent or None, limit, offset, (q or '').strip() or None)

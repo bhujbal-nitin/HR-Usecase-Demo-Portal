@@ -1,0 +1,1270 @@
+{
+  "candidates": [
+    {
+      "id": "PRE-454032",
+      "fullName": "Priya Anil Nair",
+      "email": "aditya.patill@automationedge.com",
+      "phone": "+91 98670 20771",
+      "designation": "Senior Manager - Finance",
+      "department": "Finance",
+      "manager": "Anand Rao (Finance Director)",
+      "location": "Mumbai",
+      "annualCtc": 1800000,
+      "joiningDate": "2026-12-15",
+      "status": "Completed",
+      "documents": {
+        "tenth": {
+          "key": "tenth",
+          "label": "10th marksheet",
+          "fileName": "10th_Marksheet_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-24T05:27:55.277855",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "tenth_marksheet",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "twelfth": {
+          "key": "twelfth",
+          "label": "12th marksheet",
+          "fileName": "12th_Marksheet_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-24T05:28:05.155775",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "twelfth_marksheet",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "degree": {
+          "key": "degree",
+          "label": "Degree certificate",
+          "fileName": "Degree_Certificate_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-24T05:28:16.493504",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "degree_certificate",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "aadhaar": {
+          "key": "aadhaar",
+          "label": "Aadhaar card",
+          "fileName": "Aadhaar_Card_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-24T05:28:28.023688",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "aadhaar",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "pan": {
+          "key": "pan",
+          "label": "PAN card",
+          "fileName": "PAN_Card_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-24T05:28:38.767071",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "pan",
+            "nameOnDocument": "PRIYA ANIL NAIR",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "photo": {
+          "key": "photo",
+          "label": "Passport photo",
+          "fileName": "Passport_Photo_Priya_Anil_Nair.jpg",
+          "contentType": "image/jpeg",
+          "uploadedAt": "2026-11-24T05:28:48.682200",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "photo",
+            "nameOnDocument": null,
+            "nameMatches": null,
+            "issues": []
+          }
+        },
+        "resume": {
+          "key": "resume",
+          "label": "Resume",
+          "fileName": "Resume_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-24T05:29:00.099425",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "resume",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        }
+      },
+      "verification": {
+        "allMatch": true,
+        "checkedAt": "2026-11-24T05:29:03.837404",
+        "rows": [
+          {
+            "key": "tenth",
+            "label": "10th marksheet",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "twelfth",
+            "label": "12th marksheet",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "degree",
+            "label": "Degree certificate",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "aadhaar",
+            "label": "Aadhaar card",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "pan",
+            "label": "PAN card",
+            "name": "PRIYA ANIL NAIR",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "photo",
+            "label": "Passport photo",
+            "name": null,
+            "matches": true,
+            "note": "No name to compare; the photo was checked."
+          },
+          {
+            "key": "resume",
+            "label": "Resume",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          }
+        ]
+      },
+      "personal": {
+        "dateOfBirth": "1993-03-03",
+        "gender": "Female",
+        "maritalStatus": "Single",
+        "currentAddress": "B-17, Green Park Society, Andheri East, Mumbai, Maharashtra - 400069",
+        "permanentAddress": "B-17, Green Park Society, Andheri East, Mumbai, Maharashtra - 400069",
+        "emergencyName": "Anil Kumar Nair",
+        "emergencyRelation": "Father",
+        "emergencyPhone": "+91 98670 20772"
+      },
+      "acceptance": {
+        "acceptedAt": "2026-11-24T05:27:31.065545",
+        "joiningDate": "2026-12-15"
+      },
+      "bgv": {
+        "status": "Clear",
+        "checkedAt": "2026-11-24T05:30:25.047381",
+        "checks": [
+          {
+            "name": "Identity",
+            "result": "Clear",
+            "note": "Aadhaar and PAN are genuine and belong to the candidate."
+          },
+          {
+            "name": "Education",
+            "result": "Clear",
+            "note": "The 10th, 12th and degree records are in order."
+          },
+          {
+            "name": "Employment",
+            "result": "Clear",
+            "note": "The employment history in the resume is in order."
+          },
+          {
+            "name": "Address",
+            "result": "Clear",
+            "note": "The current address (B-17, Green Park Society, Andheri East, Mumbai, Maharashtra - 400069) is in order."
+          }
+        ]
+      },
+      "joining": {
+        "fileName": "Joining_Instructions_Priya_Anil_Nair.pdf",
+        "sentTo": "aditya.patill@automationedge.com",
+        "sentAt": "2026-11-24T05:30:52.328916"
+      },
+      "review": {
+        "status": "Pending",
+        "reviewer": null,
+        "decidedAt": null,
+        "note": null
+      },
+      "hr": {
+        "status": "Approved",
+        "approver": "aditya.patill@automationedge.com",
+        "decidedAt": "2026-11-24T05:30:46.734626",
+        "note": null
+      },
+      "serviceNow": {
+        "reqNumber": "REQ0012215",
+        "reqUrl": "https://ven04528.service-now.com/nav_to.do?uri=sc_request.do?sys_id=dd89c138337497105e900e570e5c7b2a",
+        "reqSysId": "dd89c138337497105e900e570e5c7b2a",
+        "ritmSysId": "a9890538337497105e900e570e5c7b00",
+        "error": null
+      },
+      "offer": {
+        "letterNo": "OFFER/2026/0006",
+        "fileName": "Offer_Letter_Priya_Anil_Nair.pdf",
+        "generatedAt": "2026-11-24T05:27:15.965141",
+        "sentTo": "aditya.patill@automationedge.com",
+        "sentAt": "2026-11-24T05:27:19.965797"
+      },
+      "createdAt": "2026-11-24T05:27:12.139286",
+      "completedAt": "2026-11-24T05:30:57.518702"
+    },
+    {
+      "id": "PRE-202587",
+      "fullName": "Priya Anil Nair",
+      "email": "kishor.vengal@automationedge.com",
+      "phone": "+91 98670 20771",
+      "designation": "Senior Manager - Finance",
+      "department": "Finance",
+      "manager": "Anand Rao (Finance Director)",
+      "location": "Mumbai",
+      "annualCtc": 1800000,
+      "joiningDate": "2026-12-14",
+      "status": "Collecting documents",
+      "documents": {
+        "tenth": {
+          "key": "tenth",
+          "label": "10th marksheet",
+          "fileName": "10th_Marksheet_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-23T10:06:17.244745",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "tenth_marksheet",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "twelfth": {
+          "key": "twelfth",
+          "label": "12th marksheet",
+          "fileName": "12th_Marksheet_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-23T10:06:27.917129",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "twelfth_marksheet",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "degree": {
+          "key": "degree",
+          "label": "Degree certificate",
+          "fileName": "Degree_Certificate_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-23T10:06:37.614921",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "degree_certificate",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "aadhaar": {
+          "key": "aadhaar",
+          "label": "Aadhaar card",
+          "fileName": "Aadhaar_Card_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-23T10:06:48.595885",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "aadhaar",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "pan": {
+          "key": "pan",
+          "label": "PAN card",
+          "fileName": "PAN_Card_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-23T10:06:59.491507",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "pan",
+            "nameOnDocument": "PRIYA ANIL NAIR",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "photo": {
+          "key": "photo",
+          "label": "Passport photo",
+          "fileName": "Passport_Photo_Priya_Anil_Nair.jpg",
+          "contentType": "image/jpeg",
+          "uploadedAt": "2026-11-23T10:07:09.097720",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "photo",
+            "nameOnDocument": null,
+            "nameMatches": null,
+            "issues": []
+          }
+        },
+        "resume": {
+          "key": "resume",
+          "label": "Resume",
+          "fileName": "Resume_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-23T10:07:19.493252",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "resume",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        }
+      },
+      "verification": {
+        "allMatch": true,
+        "checkedAt": "2026-11-23T10:07:23.179358",
+        "rows": [
+          {
+            "key": "tenth",
+            "label": "10th marksheet",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "twelfth",
+            "label": "12th marksheet",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "degree",
+            "label": "Degree certificate",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "aadhaar",
+            "label": "Aadhaar card",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "pan",
+            "label": "PAN card",
+            "name": "PRIYA ANIL NAIR",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "photo",
+            "label": "Passport photo",
+            "name": null,
+            "matches": true,
+            "note": "No name to compare; the photo was checked."
+          },
+          {
+            "key": "resume",
+            "label": "Resume",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          }
+        ]
+      },
+      "personal": {
+        "dateOfBirth": "1993-03-03",
+        "gender": "Female",
+        "maritalStatus": "Single",
+        "currentAddress": "B-17, Green Park Society, Andheri East, Mumbai, Maharashtra - 400069",
+        "permanentAddress": "B-17, Green Park Society, Andheri East, Mumbai, Maharashtra - 400069",
+        "emergencyName": "Anil Kumar Nair",
+        "emergencyRelation": "Father",
+        "emergencyPhone": "+91 98670 20772"
+      },
+      "acceptance": {
+        "acceptedAt": "2026-11-23T10:05:53.079150",
+        "joiningDate": "2026-12-14"
+      },
+      "bgv": null,
+      "joining": null,
+      "review": {
+        "status": "Pending",
+        "reviewer": null,
+        "decidedAt": null,
+        "note": null
+      },
+      "hr": {
+        "status": "Pending",
+        "approver": null,
+        "decidedAt": null,
+        "note": null
+      },
+      "serviceNow": {
+        "reqNumber": "REQ0012214",
+        "reqUrl": "https://ven04528.service-now.com/nav_to.do?uri=sc_request.do?sys_id=e8af34e8337417105e900e570e5c7b3e",
+        "reqSysId": "e8af34e8337417105e900e570e5c7b3e",
+        "ritmSysId": "d1af34e8337417105e900e570e5c7b99",
+        "error": null
+      },
+      "offer": {
+        "letterNo": "OFFER/2026/0005",
+        "fileName": "Offer_Letter_Priya_Anil_Nair.pdf",
+        "generatedAt": "2026-11-23T10:05:37.184662",
+        "sentTo": "kishor.vengal@automationedge.com",
+        "sentAt": "2026-11-23T10:05:42.735809"
+      },
+      "createdAt": "2026-11-23T10:05:31.675866",
+      "completedAt": null
+    },
+    {
+      "id": "PRE-691311",
+      "fullName": "Priya Anil Nair",
+      "email": "aditya.patill@automationedge.com",
+      "phone": "+91 98670 20771",
+      "designation": "Senior Manager - Finance",
+      "department": "Finance",
+      "manager": "Anand Rao (Finance Director)",
+      "location": "Mumbai",
+      "annualCtc": 1800000,
+      "joiningDate": "2026-12-11",
+      "status": "Awaiting HR approval",
+      "documents": {
+        "tenth": {
+          "key": "tenth",
+          "label": "10th marksheet",
+          "fileName": "10th_Marksheet_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-20T12:30:28.447570",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "tenth_marksheet",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "twelfth": {
+          "key": "twelfth",
+          "label": "12th marksheet",
+          "fileName": "12th_Marksheet_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-20T12:30:38.515759",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "twelfth_marksheet",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "degree": {
+          "key": "degree",
+          "label": "Degree certificate",
+          "fileName": "Degree_Certificate_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-20T12:30:48.386167",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "degree_certificate",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "aadhaar": {
+          "key": "aadhaar",
+          "label": "Aadhaar card",
+          "fileName": "Aadhaar_Card_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-20T12:30:58.518951",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "aadhaar",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "pan": {
+          "key": "pan",
+          "label": "PAN card",
+          "fileName": "PAN_Card_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-20T12:31:08.886717",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "pan",
+            "nameOnDocument": "PRIYA ANIL NAIR",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "photo": {
+          "key": "photo",
+          "label": "Passport photo",
+          "fileName": "Passport_Photo_Priya_Anil_Nair.jpg",
+          "contentType": "image/jpeg",
+          "uploadedAt": "2026-11-20T12:31:18.509150",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "photo",
+            "nameOnDocument": null,
+            "nameMatches": null,
+            "issues": []
+          }
+        },
+        "resume": {
+          "key": "resume",
+          "label": "Resume",
+          "fileName": "Resume_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-20T12:31:28.281559",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "resume",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        }
+      },
+      "verification": {
+        "allMatch": true,
+        "checkedAt": "2026-11-20T12:31:32.021707",
+        "rows": [
+          {
+            "key": "tenth",
+            "label": "10th marksheet",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "twelfth",
+            "label": "12th marksheet",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "degree",
+            "label": "Degree certificate",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "aadhaar",
+            "label": "Aadhaar card",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "pan",
+            "label": "PAN card",
+            "name": "PRIYA ANIL NAIR",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "photo",
+            "label": "Passport photo",
+            "name": null,
+            "matches": true,
+            "note": "No name to compare; the photo was checked."
+          },
+          {
+            "key": "resume",
+            "label": "Resume",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          }
+        ]
+      },
+      "personal": {
+        "dateOfBirth": "1993-03-03",
+        "gender": "Female",
+        "maritalStatus": "Single",
+        "currentAddress": "B-17, Green Park Society, Andheri East, Mumbai, Maharashtra - 400069",
+        "permanentAddress": "B-17, Green Park Society, Andheri East, Mumbai, Maharashtra - 400069",
+        "emergencyName": "Anil Kumar Nair",
+        "emergencyRelation": "Father",
+        "emergencyPhone": "+91 98670 20772"
+      },
+      "acceptance": {
+        "acceptedAt": "2026-11-20T12:30:02.787288",
+        "joiningDate": "2026-12-11"
+      },
+      "bgv": {
+        "status": "Clear",
+        "checkedAt": "2026-11-20T12:34:04.853843",
+        "checks": [
+          {
+            "name": "Identity",
+            "result": "Clear",
+            "note": "Aadhaar and PAN are genuine and belong to the candidate."
+          },
+          {
+            "name": "Education",
+            "result": "Clear",
+            "note": "The 10th, 12th and degree records are in order."
+          },
+          {
+            "name": "Employment",
+            "result": "Clear",
+            "note": "The employment history in the resume is in order."
+          },
+          {
+            "name": "Address",
+            "result": "Clear",
+            "note": "The current address (B-17, Green Park Society, Andheri East, Mumbai, Maharashtra - 400069) is in order."
+          }
+        ]
+      },
+      "joining": null,
+      "review": {
+        "status": "Pending",
+        "reviewer": null,
+        "decidedAt": null,
+        "note": null
+      },
+      "hr": {
+        "status": "Pending",
+        "approver": null,
+        "decidedAt": null,
+        "note": null
+      },
+      "serviceNow": {
+        "reqNumber": "REQ0012213",
+        "reqUrl": "https://ven04528.service-now.com/nav_to.do?uri=sc_request.do?sys_id=33d3422bebecdf10b02df1b4cad0cd4b",
+        "reqSysId": "33d3422bebecdf10b02df1b4cad0cd4b",
+        "ritmSysId": "dce3c22bebecdf10b02df1b4cad0cd04",
+        "error": null
+      },
+      "offer": {
+        "letterNo": "OFFER/2026/0004",
+        "fileName": "Offer_Letter_Priya_Anil_Nair.pdf",
+        "generatedAt": "2026-11-20T12:29:48.584695",
+        "sentTo": "aditya.patill@automationedge.com",
+        "sentAt": "2026-11-20T12:29:52.381746"
+      },
+      "createdAt": "2026-11-20T12:29:44.224452",
+      "completedAt": null
+    },
+    {
+      "id": "PRE-472627",
+      "fullName": "Priya Anil Nair",
+      "email": "aditya.patill@automationedge.com",
+      "phone": "+91 98670 20771",
+      "designation": "Senior Manager - Finance",
+      "department": "Finance",
+      "manager": "Anand Rao (Finance Director)",
+      "location": "Mumbai",
+      "annualCtc": 1800000,
+      "joiningDate": "2026-12-11",
+      "status": "Completed",
+      "documents": {
+        "tenth": {
+          "key": "tenth",
+          "label": "10th marksheet",
+          "fileName": "10th_Marksheet_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-20T10:24:51.754331",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "tenth_marksheet",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "twelfth": {
+          "key": "twelfth",
+          "label": "12th marksheet",
+          "fileName": "12th_Marksheet_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-20T10:25:01.479301",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "twelfth_marksheet",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "degree": {
+          "key": "degree",
+          "label": "Degree certificate",
+          "fileName": "Degree_Certificate_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-20T10:25:11.016655",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "degree_certificate",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "aadhaar": {
+          "key": "aadhaar",
+          "label": "Aadhaar card",
+          "fileName": "Aadhaar_Card_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-20T10:25:21.343120",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "aadhaar",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "pan": {
+          "key": "pan",
+          "label": "PAN card",
+          "fileName": "PAN_Card_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-20T10:25:31.940577",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "pan",
+            "nameOnDocument": "PRIYA ANIL NAIR",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "photo": {
+          "key": "photo",
+          "label": "Passport photo",
+          "fileName": "Passport_Photo_Priya_Anil_Nair.jpg",
+          "contentType": "image/jpeg",
+          "uploadedAt": "2026-11-20T10:25:41.196816",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "photo",
+            "nameOnDocument": null,
+            "nameMatches": null,
+            "issues": []
+          }
+        },
+        "resume": {
+          "key": "resume",
+          "label": "Resume",
+          "fileName": "Resume_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-20T10:25:51.648267",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "resume",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        }
+      },
+      "verification": {
+        "allMatch": true,
+        "checkedAt": "2026-11-20T10:25:55.362995",
+        "rows": [
+          {
+            "key": "tenth",
+            "label": "10th marksheet",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "twelfth",
+            "label": "12th marksheet",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "degree",
+            "label": "Degree certificate",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "aadhaar",
+            "label": "Aadhaar card",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "pan",
+            "label": "PAN card",
+            "name": "PRIYA ANIL NAIR",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "photo",
+            "label": "Passport photo",
+            "name": null,
+            "matches": true,
+            "note": "No name to compare; the photo was checked."
+          },
+          {
+            "key": "resume",
+            "label": "Resume",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          }
+        ]
+      },
+      "personal": {
+        "dateOfBirth": "1993-03-03",
+        "gender": "Female",
+        "maritalStatus": "Single",
+        "currentAddress": "B-17, Green Park Society, Andheri East, Mumbai, Maharashtra - 400069",
+        "permanentAddress": "B-17, Green Park Society, Andheri East, Mumbai, Maharashtra - 400069",
+        "emergencyName": "Anil Kumar Nair",
+        "emergencyRelation": "Father",
+        "emergencyPhone": "+91 98670 20772"
+      },
+      "acceptance": {
+        "acceptedAt": "2026-11-20T10:24:27.133727",
+        "joiningDate": "2026-12-11"
+      },
+      "bgv": {
+        "status": "Clear",
+        "checkedAt": "2026-11-20T10:27:53.906087",
+        "checks": [
+          {
+            "name": "Identity",
+            "result": "Clear",
+            "note": "Aadhaar and PAN are genuine and belong to the candidate."
+          },
+          {
+            "name": "Education",
+            "result": "Clear",
+            "note": "The 10th, 12th and degree records are in order."
+          },
+          {
+            "name": "Employment",
+            "result": "Clear",
+            "note": "The employment history in the resume is in order."
+          },
+          {
+            "name": "Address",
+            "result": "Clear",
+            "note": "The current address (B-17, Green Park Society, Andheri East, Mumbai, Maharashtra - 400069) is in order."
+          }
+        ]
+      },
+      "joining": {
+        "fileName": "Joining_Instructions_Priya_Anil_Nair.pdf",
+        "sentTo": "aditya.patill@automationedge.com",
+        "sentAt": "2026-11-20T10:28:19.954626"
+      },
+      "review": {
+        "status": "Pending",
+        "reviewer": null,
+        "decidedAt": null,
+        "note": null
+      },
+      "hr": {
+        "status": "Approved",
+        "approver": "aditya.patill@automationedge.com",
+        "decidedAt": "2026-11-20T10:28:15.207649",
+        "note": null
+      },
+      "serviceNow": {
+        "reqNumber": "REQ0012211",
+        "reqUrl": "https://ven04528.service-now.com/nav_to.do?uri=sc_request.do?sys_id=9827ad6febe8df10b02df1b4cad0cdda",
+        "reqSysId": "9827ad6febe8df10b02df1b4cad0cdda",
+        "ritmSysId": "6027ed6febe8df10b02df1b4cad0cd7d",
+        "error": null
+      },
+      "offer": {
+        "letterNo": "OFFER/2026/0003",
+        "fileName": "Offer_Letter_Priya_Anil_Nair.pdf",
+        "generatedAt": "2026-11-20T10:24:12.954049",
+        "sentTo": "aditya.patill@automationedge.com",
+        "sentAt": "2026-11-20T10:24:16.737193"
+      },
+      "createdAt": "2026-11-20T10:24:09.156095",
+      "completedAt": "2026-11-20T10:28:26.530572"
+    },
+    {
+      "id": "PRE-203800",
+      "fullName": "Priya Anil Nair",
+      "email": "devopsbyzielotech@gmail.com",
+      "phone": "+91 98670 20771",
+      "designation": "Senior Manager - Finance",
+      "department": "Finance",
+      "manager": "Anand Rao (Finance Director)",
+      "location": "Mumbai",
+      "annualCtc": 1800000,
+      "joiningDate": "2026-12-11",
+      "status": "Completed",
+      "documents": {
+        "tenth": {
+          "key": "tenth",
+          "label": "10th marksheet",
+          "fileName": "10th_Marksheet_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-20T05:54:40.722323",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "tenth_marksheet",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "twelfth": {
+          "key": "twelfth",
+          "label": "12th marksheet",
+          "fileName": "12th_Marksheet_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-20T05:54:52.943466",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "twelfth_marksheet",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "degree": {
+          "key": "degree",
+          "label": "Degree certificate",
+          "fileName": "Degree_Certificate_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-20T05:55:02.829686",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "degree_certificate",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "aadhaar": {
+          "key": "aadhaar",
+          "label": "Aadhaar card",
+          "fileName": "Aadhaar_Card_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-20T05:55:13.415700",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "aadhaar",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "pan": {
+          "key": "pan",
+          "label": "PAN card",
+          "fileName": "PAN_Card_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-20T05:55:24.430770",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "pan",
+            "nameOnDocument": "PRIYA ANIL NAIR",
+            "nameMatches": true,
+            "issues": []
+          }
+        },
+        "photo": {
+          "key": "photo",
+          "label": "Passport photo",
+          "fileName": "Passport_Photo_Priya_Anil_Nair.jpg",
+          "contentType": "image/jpeg",
+          "uploadedAt": "2026-11-20T05:55:33.839270",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "photo",
+            "nameOnDocument": null,
+            "nameMatches": null,
+            "issues": []
+          }
+        },
+        "resume": {
+          "key": "resume",
+          "label": "Resume",
+          "fileName": "Resume_Priya_Anil_Nair.pdf",
+          "contentType": "application/pdf",
+          "uploadedAt": "2026-11-20T05:55:43.310957",
+          "check": {
+            "passed": true,
+            "readable": true,
+            "documentType": "resume",
+            "nameOnDocument": "Priya Anil Nair",
+            "nameMatches": true,
+            "issues": []
+          }
+        }
+      },
+      "verification": {
+        "allMatch": true,
+        "checkedAt": "2026-11-20T05:55:47.014082",
+        "rows": [
+          {
+            "key": "tenth",
+            "label": "10th marksheet",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "twelfth",
+            "label": "12th marksheet",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "degree",
+            "label": "Degree certificate",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "aadhaar",
+            "label": "Aadhaar card",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "pan",
+            "label": "PAN card",
+            "name": "PRIYA ANIL NAIR",
+            "matches": true,
+            "note": ""
+          },
+          {
+            "key": "photo",
+            "label": "Passport photo",
+            "name": null,
+            "matches": true,
+            "note": "No name to compare; the photo was checked."
+          },
+          {
+            "key": "resume",
+            "label": "Resume",
+            "name": "Priya Anil Nair",
+            "matches": true,
+            "note": ""
+          }
+        ]
+      },
+      "personal": {
+        "dateOfBirth": "1993-03-03",
+        "gender": "Female",
+        "maritalStatus": "Single",
+        "currentAddress": "B-17, Green Park Society, Andheri East, Mumbai, Maharashtra - 400069",
+        "permanentAddress": "B-17, Green Park Society, Andheri East, Mumbai, Maharashtra - 400069",
+        "emergencyName": "Anil Kumar Nair",
+        "emergencyRelation": "Father",
+        "emergencyPhone": "+91 98670 20772"
+      },
+      "acceptance": {
+        "acceptedAt": "2026-11-20T05:54:15.825326",
+        "joiningDate": "2026-12-11"
+      },
+      "bgv": {
+        "status": "Clear",
+        "checkedAt": "2026-11-20T05:56:00.119511",
+        "checks": [
+          {
+            "name": "Identity",
+            "result": "Clear",
+            "note": "Aadhaar and PAN are genuine and belong to the candidate."
+          },
+          {
+            "name": "Education",
+            "result": "Clear",
+            "note": "The 10th, 12th and degree records are in order."
+          },
+          {
+            "name": "Employment",
+            "result": "Clear",
+            "note": "The employment history in the resume is in order."
+          },
+          {
+            "name": "Address",
+            "result": "Clear",
+            "note": "The current address (B-17, Green Park Society, Andheri East, Mumbai, Maharashtra - 400069) is in order."
+          }
+        ]
+      },
+      "joining": {
+        "fileName": "Joining_Instructions_Priya_Anil_Nair.pdf",
+        "sentTo": "devopsbyzielotech@gmail.com",
+        "sentAt": "2026-11-20T05:58:58.717726"
+      },
+      "review": {
+        "status": "Pending",
+        "reviewer": null,
+        "decidedAt": null,
+        "note": null
+      },
+      "hr": {
+        "status": "Approved",
+        "approver": "nitin.bhujbal@automationedge.com",
+        "decidedAt": "2026-11-20T05:58:53.390335",
+        "note": null
+      },
+      "serviceNow": {
+        "reqNumber": "REQ0012208",
+        "reqUrl": "https://ven04528.service-now.com/nav_to.do?uri=sc_request.do?sys_id=5e49642bebe0df10b02df1b4cad0cd34",
+        "reqSysId": "5e49642bebe0df10b02df1b4cad0cd34",
+        "ritmSysId": "ea49a42bebe0df10b02df1b4cad0cdfb",
+        "error": null
+      },
+      "offer": {
+        "letterNo": "OFFER/2026/0002",
+        "fileName": "Offer_Letter_Priya_Anil_Nair.pdf",
+        "generatedAt": "2026-11-20T05:54:01.385436",
+        "sentTo": "devopsbyzielotech@gmail.com",
+        "sentAt": "2026-11-20T05:54:05.337269"
+      },
+      "createdAt": "2026-11-20T05:53:57.815994",
+      "completedAt": "2026-11-20T05:59:03.870049"
+    },
+    {
+      "id": "PRE-779200",
+      "fullName": "Priya Anil Nair",
+      "email": "devopsbyzielotech@gmail.com",
+      "phone": "+91 98670 20771",
+      "designation": "Senior Manager - Finance",
+      "department": "Finance",
+      "manager": "Anand Rao (Finance Director)",
+      "location": "Mumbai",
+      "annualCtc": 1800000,
+      "joiningDate": "2026-12-11",
+      "status": "Collecting documents",
+      "documents": {},
+      "verification": null,
+      "personal": {
+        "dateOfBirth": "1993-03-03",
+        "gender": "Female",
+        "maritalStatus": "Single",
+        "currentAddress": "B-17, Green Park Society, Andheri East, Mumbai, Maharashtra - 400069",
+        "permanentAddress": "B-17, Green Park Society, Andheri East, Mumbai, Maharashtra - 400069",
+        "emergencyName": "Anil Kumar Nair",
+        "emergencyRelation": "Father",
+        "emergencyPhone": "+91 98670 20772"
+      },
+      "acceptance": {
+        "acceptedAt": "2026-11-20T05:47:32.091294",
+        "joiningDate": "2026-12-11"
+      },
+      "bgv": null,
+      "joining": null,
+      "review": {
+        "status": "Pending",
+        "reviewer": null,
+        "decidedAt": null,
+        "note": null
+      },
+      "hr": {
+        "status": "Pending",
+        "approver": null,
+        "decidedAt": null,
+        "note": null
+      },
+      "serviceNow": {
+        "reqNumber": "REQ0012207",
+        "reqUrl": "https://ven04528.service-now.com/nav_to.do?uri=sc_request.do?sys_id=ebb7e067ebe0df10b02df1b4cad0cd80",
+        "reqSysId": "ebb7e067ebe0df10b02df1b4cad0cd80",
+        "ritmSysId": "b3b72467ebe0df10b02df1b4cad0cde2",
+        "error": null
+      },
+      "offer": {
+        "letterNo": "OFFER/2026/0001",
+        "fileName": "Offer_Letter_Priya_Anil_Nair.pdf",
+        "generatedAt": "2026-11-20T05:47:16.935356",
+        "sentTo": "devopsbyzielotech@gmail.com",
+        "sentAt": "2026-11-20T05:47:21.613190"
+      },
+      "createdAt": "2026-11-20T05:47:12.836171",
+      "completedAt": null
+    }
+  ]
+}

@@ -182,8 +182,8 @@ class UserAdminService:
             "lastUsed": last.isoformat() if last else None,
         }
 
-    def usage_history(self, username: str | None, limit: int, offset: int) -> dict:
-        rows, total = self._usage.history(username, limit, offset)
+    def usage_history(self, username: str | None, limit: int, offset: int, search: str | None = None) -> dict:
+        rows, total = self._usage.history(username, limit, offset, search)
         items = [
             {
                 "id": r["id"], "username": r["username"], "feature": r["feature"], "model": r["model"],

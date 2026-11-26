@@ -16,6 +16,7 @@ from app.core.exceptions import AppError, ConflictError, IntegrationError, NotFo
 from app.integrations.mailer import Mailer
 from app.repositories.access_request_repository import AccessRequestRepository
 from app.repositories.user_repository import UserRepository
+from app.services import mail_templates as mt
 from app.services.user_admin_service import UserAdminService
 
 logger = logging.getLogger(__name__)
@@ -143,7 +144,7 @@ class AccessRequestService:
         password = secrets.token_urlsafe(9)
         self._admin.create(username, row["full_name"], password, role, access_type=access_type, access_days=access_days, expires_at=expires_at, must_change_password=True)
         try:
-            self._mailer.send(row["email"], "Your HR AI Agents portal access", self._approved_mail(row["full_name"], username, password))
+            self._mailer.send(row["email"], "Your HR AI Agents portal access", self._approved_mail(row["full_name"], username, password, self._settings.portal_url.strip().rstrip("/"), self._access_line(access_type, access_days, expires_at)))
         except Exception:
             self._users.delete(username)  # nobody has the password, so do not leave the user behind
             raise
@@ -172,28 +173,47 @@ class AccessRequestService:
 
     # ---------------------------------------------------------------- the e-mails
     @staticmethod
-    def _approved_mail(full_name: str, username: str, password: str) -> str:
-        return (
-            f"<p>Hello {html.escape(full_name)},</p>"
-            "<p>Your request for the HR AI Agents portal was approved. Sign in with:</p>"
-            f"<p>User name: <b>{html.escape(username)}</b><br>Password: <b>{html.escape(password)}</b></p>"
-            "<p>For your security you will be asked to choose your own password the first time you sign in.</p>"
-            "<p>Regards,<br>AutomationEdge</p>"
+    def _access_line(access_type: str, access_days: int | None, expires_at: datetime | None) -> str:
+        if access_type == "days" and access_days:
+            return f"{access_days} days, starting from your first sign-in."
+        if access_type == "date" and expires_at:
+            return f"until {expires_at.strftime('%d %B %Y')}."
+        return ""
+
+    @staticmethod
+    def _approved_mail(full_name: str, username: str, password: str, portal_url: str = "", access_line: str = "") -> str:
+        body = (
+            f'<p style="margin:0;">Hello <b>{mt.esc(full_name)}</b>,</p>'
+            + mt.p("Good news. Your request for the HR AI Agents portal has been approved. Use these details to sign in:", 14)
+            + '<div style="margin-top:18px;">'
+            + mt.highlight(
+                '<div style="color:#78716c;font-size:12px;">User name</div>'
+                f'<div style="font-weight:bold;margin-bottom:10px;">{mt.esc(username)}</div>'
+                '<div style="color:#78716c;font-size:12px;">Temporary password</div>'
+                f'<div style="font-family:Consolas,monospace;font-size:16px;font-weight:bold;letter-spacing:.5px;">{mt.esc(password)}</div>'
+            )
+            + "</div>"
+            + (mt.button("Sign in to the portal", portal_url) if portal_url else "")
+            + (mt.p(f"<b>Your access:</b> {mt.esc(access_line)}", 10) if access_line else "")
+            + mt.p("For your security you will be asked to choose your own password the first time you sign in.", 10)
         )
+        return mt.wrap("HR AI Agents · Demo Portal", "Your access is approved", body, mt.AUTO_FOOTER)
 
     @staticmethod
     def _waiting_mail(name: str, email: str, phone: str, country: str, portal_url: str) -> str:
-        link = f'<p><a href="{html.escape(portal_url)}/admin">Open the Admin page</a> and choose the "Access requests" tab to approve or reject it.</p>' if portal_url else             '<p>Open the Admin page of the portal and choose the "Access requests" tab to approve or reject it.</p>'
-        return (
-            "<p>Hello,</p><p>Someone asked for access to the HR AI Agents portal:</p>"
-            f"<p>Name: <b>{html.escape(name)}</b><br>E-mail: <b>{html.escape(email)}</b><br>Phone: <b>{html.escape(phone)}</b><br>Country: <b>{html.escape(country)}</b></p>"
-            f"{link}<p>Regards,<br>AutomationEdge</p>"
+        body = (
+            '<p style="margin:0 0 16px;">Someone has asked for access to the HR AI Agents portal.</p>'
+            + mt.details([("Name", name), ("E-mail", email), ("Phone", phone), ("Country", country)])
+            + (mt.button("Review request", f"{portal_url}/admin") if portal_url else "")
+            + mt.p("Open the Admin page, choose the Access requests tab, then approve or reject it.", 6)
         )
+        return mt.wrap("Action needed", "New access request", body, mt.AUTO_FOOTER)
 
     @staticmethod
     def _rejected_mail(full_name: str) -> str:
-        return (
-            f"<p>Hello {html.escape(full_name)},</p>"
-            "<p>Your request for access to the HR AI Agents portal was not approved this time.</p>"
-            "<p>Regards,<br>AutomationEdge</p>"
+        body = (
+            f'<p style="margin:0;">Hello <b>{mt.esc(full_name)}</b>,</p>'
+            + mt.p("Thank you for your interest in the HR AI Agents portal. We are unable to approve your access request at this time.")
+            + mt.p("If you think this is a mistake, or you would like to apply again, please contact your AutomationEdge representative.")
         )
+        return mt.wrap("HR AI Agents · Demo Portal", "Update on your request", body, mt.AUTO_FOOTER, color=mt.GREY)

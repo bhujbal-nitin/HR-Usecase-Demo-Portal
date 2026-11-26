@@ -125,12 +125,15 @@ def _serve_built_frontend(app: FastAPI) -> None:
 
     @app.get(FRONTEND_BASE + "/{path:path}", include_in_schema=False)
     async def spa(path: str) -> FileResponse:
+        # The HTML shell names the current hashed JS/CSS bundles, so browsers must re-check it on every visit,
+        # or they keep loading an old build after a rebuild. The hashed assets themselves can be cached.
+        no_cache = {"Cache-Control": "no-cache, must-revalidate"}
         candidate = (FRONTEND_DIST / path).resolve()
         if path and candidate.is_file() and root in candidate.parents:
-            return FileResponse(candidate)
+            return FileResponse(candidate, headers=no_cache if candidate == index.resolve() else None)
         if "." in Path(path).name:  # a missing asset (js/css/png...) must 404, not return the HTML shell
             raise NotFoundError("File not found.")
-        return FileResponse(index)  # client-side route: let React Router handle it
+        return FileResponse(index, headers=no_cache)  # client-side route: let React Router handle it
 
 
 app = create_app()

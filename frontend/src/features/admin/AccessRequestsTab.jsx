@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import SearchBox, { matches } from './SearchBox';
 import { approveAccessRequest, getAccessRequests, rejectAccessRequest } from '../../api/admin';
 import ConfirmDialog from '../../components/common/ConfirmDialog';
 import Modal from '../../components/common/Modal';
@@ -29,6 +30,7 @@ export default function AccessRequestsTab() {
   const [approving, setApproving] = useState(null); // { request, ...choices }
   const [rejecting, setRejecting] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [search, setSearch] = useState('');
 
   const load = useCallback(() => getAccessRequests().then(setRows).catch((e) => setError(e.message)), []);
   useEffect(() => { load(); }, [load]);
@@ -65,19 +67,24 @@ export default function AccessRequestsTab() {
 
   const choose = (field) => (event) => setApproving((a) => ({ ...a, [field]: event.target.value }));
 
+  const shown = (rows ?? []).filter((r) => matches(search, r.fullName, r.email, r.phone, r.country, LABEL[r.status], r.decidedBy, r.username));
+
   return (
     <>
       <p className="admin-note">People who asked for an account on the login page. Approving makes a user and e-mails a password to the address they gave. The full e-mail address is the user name, and the user must choose their own password at the first sign-in.</p>
       {error && <div className="login-error" role="alert">{error}</div>}
       {rows === null && !error && <p className="admin-note">Loading requests…</p>}
       {rows && (
+        <div className="admin-toolbar"><SearchBox id="requests-search" value={search} onChange={setSearch} placeholder="Search name, e-mail, phone or country…" /></div>
+      )}
+      {rows && (
         <div className="table-responsive">
           <table className="data-table compact">
             <thead><tr><th>Name</th><th>E-mail</th><th>Phone</th><th>Country</th><th>Asked</th><th>Status</th><th>Decided</th><th>Actions</th></tr></thead>
             <tbody>
-              {rows.length === 0 ? (
-                <tr><td colSpan={8} style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '2rem' }}>No requests yet.</td></tr>
-              ) : rows.map((r) => (
+              {shown.length === 0 ? (
+                <tr><td colSpan={8} style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '2rem' }}>{rows.length === 0 ? 'No requests yet.' : 'No requests match your search.'}</td></tr>
+              ) : shown.map((r) => (
                 <tr key={r.id}>
                   <td><strong>{r.fullName}</strong></td>
                   <td>{r.email}</td>

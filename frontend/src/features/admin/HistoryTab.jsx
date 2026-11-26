@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import SearchBox from './SearchBox';
 import { getUsage, getUsageHistory } from '../../api/admin';
 import { count, when } from './format';
 
@@ -11,16 +12,23 @@ export default function HistoryTab({ initialUser = '' }) {
   const [page, setPage] = useState(0);
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
+  const [search, setSearch] = useState('');
+  const [q, setQ] = useState(''); // the search sent to the server, a moment after typing stops
+
+  useEffect(() => {
+    const t = setTimeout(() => { setQ(search.trim()); setPage(0); }, 300);
+    return () => clearTimeout(t);
+  }, [search]);
 
   useEffect(() => { getUsage().then((rows) => setNames(rows.map((r) => r.username))).catch(() => {}); }, []);
 
   useEffect(() => {
     let current = true;
-    getUsageHistory({ username, limit: PAGE, offset: page * PAGE })
+    getUsageHistory({ username, q, limit: PAGE, offset: page * PAGE })
       .then((result) => { if (current) { setData(result); setError(''); } })
       .catch((e) => { if (current) setError(e.message); });
     return () => { current = false; };
-  }, [username, page]);
+  }, [username, page, q]);
 
   const pages = data ? Math.max(1, Math.ceil(data.total / PAGE)) : 1;
 
@@ -32,6 +40,7 @@ export default function HistoryTab({ initialUser = '' }) {
           <option value="">Everybody</option>
           {names.map((n) => <option key={n} value={n}>{n}</option>)}
         </select>
+        <SearchBox id="history-search" value={search} onChange={setSearch} placeholder="Search user, feature or model…" />
         {data && <span className="admin-note">{count(data.total)} AI calls</span>}
       </div>
       {error && <div className="login-error" role="alert">{error}</div>}

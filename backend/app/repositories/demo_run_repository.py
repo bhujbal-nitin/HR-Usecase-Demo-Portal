@@ -28,7 +28,7 @@ class DemoRunRepository(Protocol):
     def ensure_schema(self) -> None: ...
     def start(self, username: str, agent: str, mode: str, manual: bool) -> int | None: ...
     def finish(self, run_id: int, username: str, outcome: str, detail: str) -> bool: ...
-    def history(self, username: str | None, agent: str | None, limit: int, offset: int) -> tuple[list[dict], int]: ...
+    def history(self, username: str | None, agent: str | None, limit: int, offset: int, search: str | None = None) -> tuple[list[dict], int]: ...
 
 
 class NoDemoRunRepository:
@@ -41,7 +41,7 @@ class NoDemoRunRepository:
     def finish(self, run_id: int, username: str, outcome: str, detail: str) -> bool:
         return False
 
-    def history(self, username: str | None, agent: str | None, limit: int, offset: int) -> tuple[list[dict], int]:
+    def history(self, username: str | None, agent: str | None, limit: int, offset: int, search: str | None = None) -> tuple[list[dict], int]:
         return [], 0
 
 
@@ -70,7 +70,7 @@ class PostgresDemoRunRepository:
             ).rowcount
         return done > 0
 
-    def history(self, username: str | None, agent: str | None, limit: int, offset: int) -> tuple[list[dict], int]:
+    def history(self, username: str | None, agent: str | None, limit: int, offset: int, search: str | None = None) -> tuple[list[dict], int]:
         clauses, params = [], []
         if username:
             clauses.append("lower(username) = lower(%s)")
@@ -78,6 +78,9 @@ class PostgresDemoRunRepository:
         if agent:
             clauses.append("agent = %s")
             params.append(agent)
+        if search:
+            clauses.append("(username ILIKE %s OR agent ILIKE %s OR coalesce(detail, '') ILIKE %s OR coalesce(outcome, '') ILIKE %s)")
+            params.extend([f"%{search}%"] * 4)
         where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
         with self._db.connect() as conn:
             total = conn.execute(f"SELECT count(*) AS n FROM {TABLE} {where}", params).fetchone()["n"]

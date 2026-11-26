@@ -36,5 +36,5 @@ class UsageService:
     def totals(self, days: int | None = None) -> list[dict]:
         return self._repository.totals(days)
 
-    def history(self, username: str | None, limit: int, offset: int) -> tuple[list[dict], int]:
-        return self._repository.history(username, limit, offset)
+    def history(self, username: str | None, limit: int, offset: int, search: str | None = None) -> tuple[list[dict], int]:
+        return self._repository.history(username, limit, offset, search)

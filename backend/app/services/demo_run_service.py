@@ -36,8 +36,8 @@ class DemoRunService:
             logger.error("Demo run %s of %s was not closed: %s", run_id, user, exc)
             return False
 
-    def history(self, username: str | None, agent: str | None, limit: int, offset: int) -> dict:
-        rows, total = self._repository.history(username, agent, limit, offset)
+    def history(self, username: str | None, agent: str | None, limit: int, offset: int, search: str | None = None) -> dict:
+        rows, total = self._repository.history(username, agent, limit, offset, search)
         items = []
         for r in rows:
             started, ended = r["started_at"], r["ended_at"]

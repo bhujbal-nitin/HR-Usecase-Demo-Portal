@@ -12,6 +12,7 @@ from reportlab.platypus import HRFlowable, Paragraph, SimpleDocTemplate, Spacer,
 from app.core.config import Settings
 from app.integrations.mailer import Mailer
 from app.schemas.offboarding import Offboarding
+from app.services import mail_templates as mt
 from app.utils.formatting import format_inr, safe_filename
 
 logger = logging.getLogger(__name__)
@@ -87,14 +88,15 @@ class RelievingLetterService:
     def send_email(self, record: Offboarding, pdf_path: Path) -> str:
         """E-mail the letter and return the recipient. Raises IntegrationError on failure."""
         recipient = self.recipient_for(record)
-        e = lambda v: escape(str(v))  # noqa: E731
-        html = f"""<html><body style="font-family:Arial,Helvetica,sans-serif;color:#1c1917;padding:24px;">
-<div style="max-width:600px;margin:0 auto;border:1px solid #fed7aa;border-radius:10px;padding:24px;">
-<h2 style="color:#ea580c;margin:0 0 12px;border-bottom:2px solid #ea580c;padding-bottom:10px;">Relieving letter</h2>
-<p>Dear <strong>{e(record.full_name)}</strong>,</p>
-<p>Your offboarding with <strong>{e(self._s.company_name)}</strong> is complete. Your last working day was
-<strong>{e(record.last_working_day.strftime('%B %d, %Y'))}</strong>. Your relieving letter and final-settlement summary are attached.</p>
-<p style="font-size:12px;color:#78716c;border-top:1px solid #e8ded4;padding-top:10px;">Sent by the HR offboarding system.</p>
-</div></body></html>"""
+        company = self._s.company_name
+        html = mt.wrap(
+            f"{company} · Human Resources", "Your relieving letter",
+            f'<p style="margin:0;">Dear <b>{mt.esc(record.full_name)}</b>,</p>'
+            + mt.p(f"Your offboarding with {mt.esc(company)} is complete. Thank you for your contribution, and we wish you every success ahead.", 14)
+            + '<div style="margin-top:18px;">' + mt.details([("Last working day", record.last_working_day.strftime("%B %d, %Y"))]) + "</div>"
+            + mt.p("&#128206; Attached: your relieving letter and final-settlement summary (PDF).", 18)
+            + mt.p(f"{mt.HR_SIGNOFF}{mt.esc(company)}", 18),
+            mt.CONFIDENTIAL_FOOTER, color=mt.GREY,
+        )
         self._mailer.send(recipient, f"Relieving letter - {record.full_name}", html, pdf_path)
         return recipient

@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import SearchBox, { matches } from './SearchBox';
 import { changeUser, createUser, listUsers } from '../../api/admin';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
@@ -18,6 +20,9 @@ export default function UsersTab() {
   const { username: me } = useAuth();
   const { showToast } = useToast();
   const [users, setUsers] = useState(null);
+  const [page, setPage] = useState(1);
+  const [search, setSearch] = useState('');
+  const [pageSize, setPageSize] = useState(10);
   const [error, setError] = useState('');
   const [form, setForm] = useState(EMPTY);
   const [adding, setAdding] = useState(false); // the Add a user form is shown only after the button is clicked
@@ -27,6 +32,12 @@ export default function UsersTab() {
 
   const load = useCallback(() => listUsers().then(setUsers).catch((e) => setError(e.message)), []);
   useEffect(() => { load(); }, [load]);
+
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') { setEditingAccess(null); setResetting(null); } };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   const set = (field) => (event) => setForm((f) => ({ ...f, [field]: event.target.value }));
 
@@ -105,6 +116,10 @@ export default function UsersTab() {
       showToast(e.message, 'error');
     }
   };
+
+  const visible = (users ?? []).filter((u) => matches(search, u.fullName, u.username, ROLE_LABEL[u.role], u.isActive ? 'active' : 'disabled', formatAccess(u).label));
+  const totalPages = Math.max(1, Math.ceil(visible.length / pageSize));
+  const safePage = Math.min(page, totalPages);
 
   return (
     <>
@@ -275,8 +290,10 @@ export default function UsersTab() {
       {error && <div className="login-error" role="alert">{error}</div>}
       {users === null && !error && <p className="admin-note">Loading users…</p>}
       {users && (
+        <>
+        <div className="admin-toolbar"><SearchBox id="users-search" value={search} onChange={(v) => { setSearch(v); setPage(1); }} placeholder="Search name, user name, role or status…" /></div>
         <div className="table-responsive">
-          <table className="data-table compact">
+          <table className="data-table compact admin-users-table">
             <thead>
               <tr>
                 <th>Name</th>
@@ -289,7 +306,7 @@ export default function UsersTab() {
               </tr>
             </thead>
             <tbody>
-              {users.map((u) => {
+              {visible.slice((safePage - 1) * pageSize, safePage * pageSize).map((u) => {
                 const access = formatAccess(u);
                 let statusBadge = null;
                 if (!u.isActive) {
@@ -368,14 +385,30 @@ export default function UsersTab() {
                   </tr>
                 );
               })}
+              {visible.length === 0 && <tr><td colSpan={7} className="admin-note">{users.length === 0 ? 'No users yet.' : 'No users match your search.'}</td></tr>}
             </tbody>
           </table>
         </div>
+        <div className="admin-pager">
+          <span className="admin-sub">
+            {visible.length ? `${(safePage - 1) * pageSize + 1}–${Math.min(safePage * pageSize, visible.length)} of ${visible.length}` : '0 users'}
+          </span>
+          <label className="admin-sub">Rows per page{' '}
+            <select className="form-control admin-select" style={{ minWidth: 70 }} value={pageSize} onChange={(e) => { setPageSize(Number(e.target.value)); setPage(1); }}>
+              {[10, 25, 50].map((n) => <option key={n} value={n}>{n}</option>)}
+            </select>
+          </label>
+          <button type="button" className="btn btn-secondary" disabled={safePage <= 1} onClick={() => setPage(safePage - 1)}>Prev</button>
+          <span className="admin-sub">Page {safePage} of {totalPages}</span>
+          <button type="button" className="btn btn-secondary" disabled={safePage >= totalPages} onClick={() => setPage(safePage + 1)}>Next</button>
+        </div>
+        </>
       )}
 
       {/* Edit Access Duration Form */}
-      {editingAccess && (
-        <form className="admin-card" onSubmit={saveAccess} style={{ marginTop: '1.25rem', border: '1px solid var(--accent-primary)' }}>
+      {editingAccess && createPortal(
+        <div className="admin-modal-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) setEditingAccess(null); }}>
+        <form className="admin-card admin-modal" onSubmit={saveAccess} style={{ border: '1px solid var(--accent-primary)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
             <h3 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <i className="fa-solid fa-clock" style={{ color: 'var(--accent-primary)' }}></i>
@@ -486,10 +519,13 @@ export default function UsersTab() {
             </button>
           </div>
         </form>
+        </div>,
+        document.body
       )}
 
-      {resetting && (
-        <form className="admin-card admin-reset" onSubmit={savePassword}>
+      {resetting && createPortal(
+        <div className="admin-modal-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) setResetting(null); }}>
+        <form className="admin-card admin-reset admin-modal" onSubmit={savePassword}>
           <label htmlFor="reset-password">New password for <strong>{resetting.username}</strong></label>
           <input
             id="reset-password"
@@ -506,6 +542,8 @@ export default function UsersTab() {
           <button type="submit" className="btn btn-primary">Save password</button>
           <button type="button" className="btn btn-secondary" onClick={() => setResetting(null)}>Cancel</button>
         </form>
+        </div>,
+        document.body
       )}
     </>
   );

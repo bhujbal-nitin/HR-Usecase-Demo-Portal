@@ -38,7 +38,7 @@ class UsageRepository(Protocol):
     def ensure_schema(self) -> None: ...
     def record(self, call: UsageCall) -> None: ...
     def totals(self, days: int | None = None) -> list[dict]: ...
-    def history(self, username: str | None, limit: int, offset: int) -> tuple[list[dict], int]: ...
+    def history(self, username: str | None, limit: int, offset: int, search: str | None = None) -> tuple[list[dict], int]: ...
 
 
 class NoUsageRepository:
@@ -49,7 +49,7 @@ class NoUsageRepository:
     def totals(self, days: int | None = None) -> list[dict]:
         return []
 
-    def history(self, username: str | None, limit: int, offset: int) -> tuple[list[dict], int]:
+    def history(self, username: str | None, limit: int, offset: int, search: str | None = None) -> tuple[list[dict], int]:
         return [], 0
 
 
@@ -81,8 +81,15 @@ class PostgresUsageRepository:
                 params,
             ).fetchall()
 
-    def history(self, username: str | None, limit: int, offset: int) -> tuple[list[dict], int]:
-        where, params = ("WHERE lower(username) = lower(%s)", (username,)) if username else ("", ())
+    def history(self, username: str | None, limit: int, offset: int, search: str | None = None) -> tuple[list[dict], int]:
+        clauses, params = [], []
+        if username:
+            clauses.append("lower(username) = lower(%s)")
+            params.append(username)
+        if search:
+            clauses.append("(username ILIKE %s OR feature ILIKE %s OR model ILIKE %s)")
+            params.extend([f"%{search}%"] * 3)
+        where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
         with self._db.connect() as conn:
             total = conn.execute(f"SELECT count(*) AS n FROM {TABLE} {where}", params).fetchone()["n"]
             rows = conn.execute(

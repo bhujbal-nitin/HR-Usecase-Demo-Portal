@@ -1,6 +1,1426 @@
 {
   "offboardings": [
     {
+      "id": "OFF-671805",
+      "employeeId": "AE-641401",
+      "fullName": "Pankaj Jadhav",
+      "workEmail": "pankaj.jadhav@automationedge.ai",
+      "personalEmail": "pankaj.jadhav@example.com",
+      "department": "Data & AI",
+      "jobTitle": "Lead Data Science Engineer",
+      "manager": "Priya Iyer (Head of Data & AI)",
+      "hardware": "Apple MacBook Pro M3 Max",
+      "annualCtc": 2850000,
+      "empNumber": 20,
+      "userPrincipalName": "pankaj.jadhav@automationedge.ai",
+      "reason": "Better opportunity",
+      "comments": "",
+      "resignationDate": "2026-11-20",
+      "lastWorkingDay": "2026-12-11",
+      "noticePeriodDays": 30,
+      "leaveBalanceDays": 5,
+      "status": "Completed",
+      "submittedAt": "2026-11-20T10:41:29.686888",
+      "approvedAt": "2026-11-20T10:42:11.883227",
+      "rejectedAt": null,
+      "completedAt": "2026-11-20T10:43:12.051028",
+      "intake": [
+        {
+          "key": "servicenow_ticket",
+          "label": "ServiceNow offboarding ticket",
+          "system": "ServiceNow",
+          "status": "success",
+          "message": "Ticket INC0040817 created",
+          "startedAt": "2026-11-20T10:41:29.718588",
+          "finishedAt": "2026-11-20T10:41:30.445236",
+          "details": {
+            "ticket": "INC0040817",
+            "sysId": "961b29a7eb2cdf10b02df1b4cad0cda1",
+            "url": "https://ven04528.service-now.com/nav_to.do?uri=incident.do?sys_id=961b29a7eb2cdf10b02df1b4cad0cda1"
+          }
+        },
+        {
+          "key": "exit_details",
+          "label": "Exit details workflow",
+          "system": "AutomationEdge",
+          "status": "success",
+          "message": "Exit details workflow completed (request #3517154)",
+          "startedAt": "2026-11-20T10:41:30.456129",
+          "finishedAt": "2026-11-20T10:41:36.879577",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo Get Exit Details",
+                "requestId": 3517154,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3517154",
+                "message": "Retrieved exit details.",
+                "response": {
+                  "message": "Retrieved exit details.",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "intakeStatus": "completed",
+      "pipeline": [
+        {
+          "key": "exit_approval",
+          "label": "Exit management approval",
+          "system": "AutomationEdge",
+          "status": "success",
+          "message": "Exit management approval workflow completed (request #3517159)",
+          "startedAt": "2026-11-20T10:42:11.909128",
+          "finishedAt": "2026-11-20T10:42:16.022855",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo Exit Management Approval",
+                "requestId": 3517159,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3517159",
+                "message": "Received Exit Management Approval",
+                "response": {
+                  "message": "Received Exit Management Approval",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "ad_disable",
+          "label": "Disable the Active Directory account",
+          "system": "AutomationEdge",
+          "status": "success",
+          "message": "Active Directory account disabled (request #3517160)",
+          "startedAt": "2026-11-20T10:42:16.030764",
+          "finishedAt": "2026-11-20T10:42:28.282057",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo AD user disable",
+                "requestId": 3517160,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3517160",
+                "message": "User 'Pankaj.Jadhav' Deleted in AD successfully.",
+                "response": {
+                  "message": "User 'Pankaj.Jadhav' Deleted in AD successfully.",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": [
+                    {
+                      "name": "UserDelete_Status.xlsx",
+                      "value": "6452ea5c-093a-4ade-9295-8cf8bdfe4d15",
+                      "type": "File",
+                      "order": 1,
+                      "secret": false,
+                      "optional": false,
+                      "displayName": "UserDelete_Status.xlsx",
+                      "extension": "xlsx",
+                      "poolCredential": false
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "o365_block",
+          "label": "Block the Microsoft 365 account",
+          "system": "Microsoft 365",
+          "status": "success",
+          "message": "pankaj.jadhav@automationedge.ai: sign-in blocked, sessions revoked, 0 licence(s) removed",
+          "startedAt": "2026-11-20T10:42:28.283622",
+          "finishedAt": "2026-11-20T10:42:40.095135",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo O365 User Offboarding",
+                "requestId": 3517161,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3517161",
+                "message": "O365 User Offboarding Completed",
+                "response": {
+                  "message": "O365 User Offboarding Completed",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ],
+            "userId": "ea4b558d-1b67-486f-b763-3f348a192e34",
+            "displayName": "Pankaj Jadhav",
+            "signInBlocked": true,
+            "sessionsRevoked": true,
+            "licencesRemoved": 0,
+            "adminUrl": "https://portal.azure.com/#view/Microsoft_AAD_UsersAndTenants/UserProfileMenuBlade/~/overview/userId/ea4b558d-1b67-486f-b763-3f348a192e34"
+          }
+        },
+        {
+          "key": "hrm_terminate",
+          "label": "End the employment in HRMS",
+          "system": "HRMS",
+          "status": "success",
+          "message": "Employment ended on 2026-12-11 (HRMS #20)",
+          "startedAt": "2026-11-20T10:42:40.100870",
+          "finishedAt": "2026-11-20T10:42:44.268743",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo Terminate emp OrangeHRM",
+                "requestId": 3517163,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3517163",
+                "message": "Employee Terminated Successfully...",
+                "response": {
+                  "message": "Employee Terminated Successfully...",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ],
+            "empNumber": 20,
+            "terminationDate": "2026-12-11",
+            "profileUrl": "https://s1.automationedge.com/hr/simulated/hrms/pim/viewPersonalDetails/empNumber/20"
+          }
+        },
+        {
+          "key": "asset_return",
+          "label": "Raise the asset-return ticket",
+          "system": "ServiceNow",
+          "status": "success",
+          "message": "Asset-return ticket INC0040818 created",
+          "startedAt": "2026-11-20T10:42:44.275803",
+          "finishedAt": "2026-11-20T10:42:51.115224",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo Asset Return Request",
+                "requestId": 3517164,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3517164",
+                "message": "Requested For Asset Return",
+                "response": {
+                  "message": "Requested For Asset Return",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ],
+            "ticket": "INC0040818",
+            "url": "https://ven04528.service-now.com/nav_to.do?uri=incident.do?sys_id=466ba1e7eb2cdf10b02df1b4cad0cd4a",
+            "asset": "Apple MacBook Pro M3 Max"
+          }
+        },
+        {
+          "key": "clearances",
+          "label": "Raise the department clearances",
+          "system": "ServiceNow",
+          "status": "success",
+          "message": "Clearance ticket INC0040819 created for IT, Finance, Admin",
+          "startedAt": "2026-11-20T10:42:51.121703",
+          "finishedAt": "2026-11-20T10:43:00.017203",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo Exit Clearance",
+                "requestId": 3517165,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3517165",
+                "message": "Exit Clearance has been completed successfully",
+                "response": {
+                  "message": "Exit Clearance has been completed successfully",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ],
+            "ticket": "INC0040819",
+            "url": "https://ven04528.service-now.com/nav_to.do?uri=incident.do?sys_id=887be1e7eb2cdf10b02df1b4cad0cdb1",
+            "departments": [
+              "IT",
+              "Finance",
+              "Admin"
+            ]
+          }
+        },
+        {
+          "key": "settlement",
+          "label": "Calculate the final settlement",
+          "system": "Backend",
+          "status": "success",
+          "message": "Final settlement calculated: net payable INR 35,625.",
+          "startedAt": "2026-11-20T10:43:00.023929",
+          "finishedAt": "2026-11-20T10:43:00.055207",
+          "details": {
+            "monthlyGross": 237500,
+            "dailyRate": 7917,
+            "daysPaidInFinalMonth": 11,
+            "salaryPayable": 87083,
+            "leaveDays": 5,
+            "leaveEncashment": 19792,
+            "noticePeriodDays": 30,
+            "noticeDaysServed": 21,
+            "noticeShortfallDays": 9,
+            "noticeRecovery": 71250,
+            "netPayable": 35625,
+            "rules": [
+              "Monthly gross = annual CTC / 12; daily rate = monthly gross / 30.",
+              "Salary for the final month = daily rate x the day of the month of the last working day (max 30).",
+              "Leave encashment = unused leave days x the basic daily rate (basic = a share of the gross).",
+              "Notice shortfall = notice period days - days actually served; recovered at the daily rate.",
+              "Net payable = salary + leave encashment - notice recovery. Tax and statutory deductions are not included."
+            ]
+          }
+        },
+        {
+          "key": "relieving_letter",
+          "label": "Send the relieving letter",
+          "system": "E-mail",
+          "status": "success",
+          "message": "Relieving letter Relieving_Letter_Pankaj_Jadhav_OFF-671805.pdf generated",
+          "startedAt": "2026-11-20T10:43:00.071009",
+          "finishedAt": "2026-11-20T10:43:11.298339",
+          "details": {
+            "filename": "Relieving_Letter_Pankaj_Jadhav_OFF-671805.pdf",
+            "emailed": true,
+            "recipient": "nitin.bhujbal@automationedge.com",
+            "workflows": [
+              {
+                "workflowName": "HR Demo Send mail Offboarding",
+                "requestId": 3517167,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3517167",
+                "message": "Mail sent",
+                "response": {
+                  "message": "Mail sent",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "servicenow_close",
+          "label": "Close the ServiceNow ticket",
+          "system": "ServiceNow",
+          "status": "success",
+          "message": "Ticket INC0040817 resolved",
+          "startedAt": "2026-11-20T10:43:11.313684",
+          "finishedAt": "2026-11-20T10:43:12.027581",
+          "details": {}
+        }
+      ],
+      "pipelineStatus": "completed",
+      "relievingLetter": {
+        "filename": "Relieving_Letter_Pankaj_Jadhav_OFF-671805.pdf",
+        "emailed": true,
+        "recipient": "nitin.bhujbal@automationedge.com",
+        "workflows": [
+          {
+            "workflowName": "HR Demo Send mail Offboarding",
+            "requestId": 3517167,
+            "status": "Complete",
+            "agent": "mahesh@mspevent-win-1",
+            "url": "https://t4.automationedge.com/#/workflowinstances/3517167",
+            "message": "Mail sent",
+            "response": {
+              "message": "Mail sent",
+              "error": null,
+              "currentStatus": null,
+              "outputParameters": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "OFF-435719",
+      "employeeId": "AE-368883",
+      "fullName": "Pooja Kapoor",
+      "workEmail": "pooja.kapoor@automationedge.ai",
+      "personalEmail": "pooja.kapoor@example.com",
+      "department": "Engineering",
+      "jobTitle": "Senior Machine Learning Specialist",
+      "manager": "Amit Deshmukh (VP of Engineering)",
+      "hardware": "Apple MacBook Pro M3 Max",
+      "annualCtc": 2900000,
+      "empNumber": 13,
+      "userPrincipalName": "pooja.kapoor@automationedge.ai",
+      "reason": "Better opportunity",
+      "comments": "",
+      "resignationDate": "2026-11-17",
+      "lastWorkingDay": "2026-12-08",
+      "noticePeriodDays": 30,
+      "leaveBalanceDays": 5,
+      "status": "Completed",
+      "submittedAt": "2026-11-17T10:49:07.332286",
+      "approvedAt": "2026-11-17T10:51:03.693283",
+      "rejectedAt": null,
+      "completedAt": "2026-11-17T10:52:27.867016",
+      "intake": [
+        {
+          "key": "servicenow_ticket",
+          "label": "ServiceNow offboarding ticket",
+          "system": "ServiceNow",
+          "status": "success",
+          "message": "Ticket INC0040807 created",
+          "startedAt": "2026-11-17T10:49:07.365293",
+          "finishedAt": "2026-11-17T10:49:08.860542",
+          "details": {
+            "ticket": "INC0040807",
+            "sysId": "bc10d2eaebacd710b02df1b4cad0cd67",
+            "url": "https://ven04528.service-now.com/nav_to.do?uri=incident.do?sys_id=bc10d2eaebacd710b02df1b4cad0cd67"
+          }
+        },
+        {
+          "key": "exit_details",
+          "label": "Exit details workflow",
+          "system": "AutomationEdge",
+          "status": "success",
+          "message": "Exit details workflow completed (request #3501645)",
+          "startedAt": "2026-11-17T10:49:08.872916",
+          "finishedAt": "2026-11-17T10:49:13.353840",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo Get Exit Details",
+                "requestId": 3501645,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3501645",
+                "message": "Retrieved exit details.",
+                "response": {
+                  "message": "Retrieved exit details.",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "intakeStatus": "completed",
+      "pipeline": [
+        {
+          "key": "exit_approval",
+          "label": "Exit management approval",
+          "system": "AutomationEdge",
+          "status": "success",
+          "message": "Exit management approval workflow completed (request #3501652)",
+          "startedAt": "2026-11-17T10:51:03.713099",
+          "finishedAt": "2026-11-17T10:51:12.195046",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo Exit Management Approval",
+                "requestId": 3501652,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3501652",
+                "message": "Received Exit Management Approval",
+                "response": {
+                  "message": "Received Exit Management Approval",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "ad_disable",
+          "label": "Disable the Active Directory account",
+          "system": "AutomationEdge",
+          "status": "success",
+          "message": "Active Directory account disabled (request #3501653)",
+          "startedAt": "2026-11-17T10:51:12.195046",
+          "finishedAt": "2026-11-17T10:51:24.478717",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo AD user disable",
+                "requestId": 3501653,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3501653",
+                "message": "User 'Pooja.Kapoor' Deleted in AD successfully.",
+                "response": {
+                  "message": "User 'Pooja.Kapoor' Deleted in AD successfully.",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": [
+                    {
+                      "name": "UserDelete_Status.xlsx",
+                      "value": "32c7abfb-014a-4403-9c08-819b2613f14e",
+                      "type": "File",
+                      "order": 1,
+                      "secret": false,
+                      "optional": false,
+                      "displayName": "UserDelete_Status.xlsx",
+                      "extension": "xlsx",
+                      "poolCredential": false
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "o365_block",
+          "label": "Block the Microsoft 365 account",
+          "system": "Microsoft 365",
+          "status": "success",
+          "message": "pooja.kapoor@automationedge.ai: sign-in blocked, sessions revoked, 0 licence(s) removed",
+          "startedAt": "2026-11-17T10:51:24.481541",
+          "finishedAt": "2026-11-17T10:51:33.715437",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo O365 User Offboarding",
+                "requestId": 3501654,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3501654",
+                "message": "O365 User Offboarding Completed",
+                "response": {
+                  "message": "O365 User Offboarding Completed",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ],
+            "userId": "a49eff51-e234-4aef-a9b6-8651c34a3402",
+            "displayName": "Pooja Kapoor",
+            "signInBlocked": true,
+            "sessionsRevoked": true,
+            "licencesRemoved": 0,
+            "adminUrl": "https://portal.azure.com/#view/Microsoft_AAD_UsersAndTenants/UserProfileMenuBlade/~/overview/userId/a49eff51-e234-4aef-a9b6-8651c34a3402"
+          }
+        },
+        {
+          "key": "hrm_terminate",
+          "label": "End the employment in OrangeHRM",
+          "system": "OrangeHRM",
+          "status": "success",
+          "message": "Employment ended on 2026-12-08 (OrangeHRM #13)",
+          "startedAt": "2026-11-17T10:51:33.722380",
+          "finishedAt": "2026-11-17T10:52:01.506042",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo Terminate emp OrangeHRM",
+                "requestId": 3501655,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3501655",
+                "message": "Employee Terminated Successfully...",
+                "response": {
+                  "message": "Employee Terminated Successfully...",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ],
+            "empNumber": 13,
+            "terminationDate": "2026-12-08",
+            "profileUrl": "https://min-song-rapid-blocked.trycloudflare.com/orangehrm/web/index.php/pim/viewPersonalDetails/empNumber/13"
+          }
+        },
+        {
+          "key": "asset_return",
+          "label": "Raise the asset-return ticket",
+          "system": "ServiceNow",
+          "status": "success",
+          "message": "Asset-return ticket INC0040808 created",
+          "startedAt": "2026-11-17T10:52:01.516866",
+          "finishedAt": "2026-11-17T10:52:06.404095",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo Asset Return Request",
+                "requestId": 3501660,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3501660",
+                "message": "Requested For Asset Return",
+                "response": {
+                  "message": "Requested For Asset Return",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ],
+            "ticket": "INC0040808",
+            "url": "https://ven04528.service-now.com/nav_to.do?uri=incident.do?sys_id=50c01e2eebacd710b02df1b4cad0cdda",
+            "asset": "Apple MacBook Pro M3 Max"
+          }
+        },
+        {
+          "key": "clearances",
+          "label": "Raise the department clearances",
+          "system": "ServiceNow",
+          "status": "success",
+          "message": "Clearance ticket INC0040809 created for IT, Finance, Admin",
+          "startedAt": "2026-11-17T10:52:06.414218",
+          "finishedAt": "2026-11-17T10:52:13.325693",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo Exit Clearance",
+                "requestId": 3501661,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3501661",
+                "message": "Exit Clearance has been completed successfully",
+                "response": {
+                  "message": "Exit Clearance has been completed successfully",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ],
+            "ticket": "INC0040809",
+            "url": "https://ven04528.service-now.com/nav_to.do?uri=incident.do?sys_id=8ac09e2eebacd710b02df1b4cad0cd87",
+            "departments": [
+              "IT",
+              "Finance",
+              "Admin"
+            ]
+          }
+        },
+        {
+          "key": "settlement",
+          "label": "Calculate the final settlement",
+          "system": "Backend",
+          "status": "success",
+          "message": "Final settlement calculated: net payable INR 12,083.",
+          "startedAt": "2026-11-17T10:52:13.325693",
+          "finishedAt": "2026-11-17T10:52:13.357078",
+          "details": {
+            "monthlyGross": 241667,
+            "dailyRate": 8056,
+            "daysPaidInFinalMonth": 8,
+            "salaryPayable": 64444,
+            "leaveDays": 5,
+            "leaveEncashment": 20139,
+            "noticePeriodDays": 30,
+            "noticeDaysServed": 21,
+            "noticeShortfallDays": 9,
+            "noticeRecovery": 72500,
+            "netPayable": 12083,
+            "rules": [
+              "Monthly gross = annual CTC / 12; daily rate = monthly gross / 30.",
+              "Salary for the final month = daily rate x the day of the month of the last working day (max 30).",
+              "Leave encashment = unused leave days x the basic daily rate (basic = a share of the gross).",
+              "Notice shortfall = notice period days - days actually served; recovered at the daily rate.",
+              "Net payable = salary + leave encashment - notice recovery. Tax and statutory deductions are not included."
+            ]
+          }
+        },
+        {
+          "key": "relieving_letter",
+          "label": "Send the relieving letter",
+          "system": "E-mail",
+          "status": "success",
+          "message": "Relieving letter Relieving_Letter_Pooja_Kapoor_OFF-435719.pdf generated",
+          "startedAt": "2026-11-17T10:52:13.372704",
+          "finishedAt": "2026-11-17T10:52:27.082614",
+          "details": {
+            "filename": "Relieving_Letter_Pooja_Kapoor_OFF-435719.pdf",
+            "emailed": true,
+            "recipient": "nitin.bhujbal@automationedge.com",
+            "workflows": [
+              {
+                "workflowName": "HR Demo Send mail Offboarding",
+                "requestId": 3501662,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3501662",
+                "message": "Mail sent",
+                "response": {
+                  "message": "Mail sent",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "servicenow_close",
+          "label": "Close the ServiceNow ticket",
+          "system": "ServiceNow",
+          "status": "success",
+          "message": "Ticket INC0040807 resolved",
+          "startedAt": "2026-11-17T10:52:27.097165",
+          "finishedAt": "2026-11-17T10:52:27.837903",
+          "details": {}
+        }
+      ],
+      "pipelineStatus": "completed",
+      "relievingLetter": {
+        "filename": "Relieving_Letter_Pooja_Kapoor_OFF-435719.pdf",
+        "emailed": true,
+        "recipient": "nitin.bhujbal@automationedge.com",
+        "workflows": [
+          {
+            "workflowName": "HR Demo Send mail Offboarding",
+            "requestId": 3501662,
+            "status": "Complete",
+            "agent": "mahesh@mspevent-win-1",
+            "url": "https://t4.automationedge.com/#/workflowinstances/3501662",
+            "message": "Mail sent",
+            "response": {
+              "message": "Mail sent",
+              "error": null,
+              "currentStatus": null,
+              "outputParameters": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "OFF-844762",
+      "employeeId": "AE-405916",
+      "fullName": "Rahul Suresh Sharma",
+      "workEmail": "rahul.sharma@automationedge.ai",
+      "personalEmail": "rahul.sharma.demo@example.com",
+      "department": "Operations",
+      "jobTitle": "Senior Operations Analyst",
+      "manager": "Meera Kulkarni",
+      "hardware": "Dell XPS 15 9530 (i9 64GB RTX)",
+      "annualCtc": 2450000,
+      "empNumber": 15,
+      "userPrincipalName": "rahul.sharma@automationedge.ai",
+      "reason": "Better opportunity",
+      "comments": "",
+      "resignationDate": "2026-11-17",
+      "lastWorkingDay": "2026-12-08",
+      "noticePeriodDays": 30,
+      "leaveBalanceDays": 5,
+      "status": "Completed",
+      "submittedAt": "2026-11-17T07:28:13.258746",
+      "approvedAt": "2026-11-17T07:29:40.668873",
+      "rejectedAt": null,
+      "completedAt": "2026-11-17T07:31:27.716317",
+      "intake": [
+        {
+          "key": "servicenow_ticket",
+          "label": "ServiceNow offboarding ticket",
+          "system": "ServiceNow",
+          "status": "success",
+          "message": "Ticket INC0040803 created",
+          "startedAt": "2026-11-17T07:28:13.293378",
+          "finishedAt": "2026-11-17T07:28:13.992764",
+          "details": {
+            "ticket": "INC0040803",
+            "sysId": "fd122d66eb28d710b02df1b4cad0cd75",
+            "url": "https://ven04528.service-now.com/nav_to.do?uri=incident.do?sys_id=fd122d66eb28d710b02df1b4cad0cd75"
+          }
+        },
+        {
+          "key": "exit_details",
+          "label": "Exit details workflow",
+          "system": "AutomationEdge",
+          "status": "success",
+          "message": "Exit details workflow completed (request #3500898)",
+          "startedAt": "2026-11-17T07:28:13.998399",
+          "finishedAt": "2026-11-17T07:28:18.510578",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo Get Exit Details",
+                "requestId": 3500898,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3500898",
+                "message": "Retrieved exit details.",
+                "response": {
+                  "message": "Retrieved exit details.",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "intakeStatus": "completed",
+      "pipeline": [
+        {
+          "key": "exit_approval",
+          "label": "Exit management approval",
+          "system": "AutomationEdge",
+          "status": "success",
+          "message": "Exit management approval workflow completed (request #3500900)",
+          "startedAt": "2026-11-17T07:29:40.689875",
+          "finishedAt": "2026-11-17T07:29:47.200600",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo Exit Management Approval",
+                "requestId": 3500900,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3500900",
+                "message": "Received Exit Management Approval",
+                "response": {
+                  "message": "Received Exit Management Approval",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "ad_disable",
+          "label": "Disable the Active Directory account",
+          "system": "AutomationEdge",
+          "status": "success",
+          "message": "Active Directory account disabled (request #3500901)",
+          "startedAt": "2026-11-17T07:29:47.200600",
+          "finishedAt": "2026-11-17T07:29:59.491873",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo AD user disable",
+                "requestId": 3500901,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3500901",
+                "message": "User 'Rahul.Sharma' Deleted in AD successfully.",
+                "response": {
+                  "message": "User 'Rahul.Sharma' Deleted in AD successfully.",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": [
+                    {
+                      "name": "UserDelete_Status.xlsx",
+                      "value": "052f7b40-8a3d-4374-b7ef-8e002e3ceb9f",
+                      "type": "File",
+                      "order": 1,
+                      "secret": false,
+                      "optional": false,
+                      "displayName": "UserDelete_Status.xlsx",
+                      "extension": "xlsx",
+                      "poolCredential": false
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "o365_block",
+          "label": "Block the Microsoft 365 account",
+          "system": "Microsoft 365",
+          "status": "success",
+          "message": "rahul.sharma@automationedge.ai: sign-in blocked, sessions revoked, 0 licence(s) removed",
+          "startedAt": "2026-11-17T07:29:59.491873",
+          "finishedAt": "2026-11-17T07:30:08.661568",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo O365 User Offboarding",
+                "requestId": 3500902,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3500902",
+                "message": "O365 User Offboarding Completed",
+                "response": {
+                  "message": "O365 User Offboarding Completed",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ],
+            "userId": "1488554e-dfb2-4a0b-93da-5e43b49e57b2",
+            "displayName": "Rahul Sharma",
+            "signInBlocked": true,
+            "sessionsRevoked": true,
+            "licencesRemoved": 0,
+            "adminUrl": "https://portal.azure.com/#view/Microsoft_AAD_UsersAndTenants/UserProfileMenuBlade/~/overview/userId/1488554e-dfb2-4a0b-93da-5e43b49e57b2"
+          }
+        },
+        {
+          "key": "hrm_terminate",
+          "label": "End the employment in OrangeHRM",
+          "system": "OrangeHRM",
+          "status": "success",
+          "message": "Employment ended on 2026-12-08 (OrangeHRM #15)",
+          "startedAt": "2026-11-17T07:30:08.668579",
+          "finishedAt": "2026-11-17T07:30:59.558447",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo Terminate emp OrangeHRM",
+                "requestId": 3500911,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3500911",
+                "message": "Employee Terminated Successfully...",
+                "response": {
+                  "message": "Employee Terminated Successfully...",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ],
+            "empNumber": 15,
+            "terminationDate": "2026-12-08",
+            "profileUrl": "https://min-song-rapid-blocked.trycloudflare.com/orangehrm/web/index.php/pim/viewPersonalDetails/empNumber/15"
+          }
+        },
+        {
+          "key": "asset_return",
+          "label": "Raise the asset-return ticket",
+          "system": "ServiceNow",
+          "status": "success",
+          "message": "Asset-return ticket INC0040804 created",
+          "startedAt": "2026-11-17T07:30:59.574145",
+          "finishedAt": "2026-11-17T07:31:06.432177",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo Asset Return Request",
+                "requestId": 3500912,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3500912",
+                "message": "Requested For Asset Return",
+                "response": {
+                  "message": "Requested For Asset Return",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ],
+            "ticket": "INC0040804",
+            "url": "https://ven04528.service-now.com/nav_to.do?uri=incident.do?sys_id=77b261e6eb28d710b02df1b4cad0cd94",
+            "asset": "Dell XPS 15 9530 (i9 64GB RTX)"
+          }
+        },
+        {
+          "key": "clearances",
+          "label": "Raise the department clearances",
+          "system": "ServiceNow",
+          "status": "success",
+          "message": "Clearance ticket INC0040805 created for IT, Finance, Admin",
+          "startedAt": "2026-11-17T07:31:06.432177",
+          "finishedAt": "2026-11-17T07:31:13.293036",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo Exit Clearance",
+                "requestId": 3500914,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3500914",
+                "message": "Exit Clearance has been completed successfully",
+                "response": {
+                  "message": "Exit Clearance has been completed successfully",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ],
+            "ticket": "INC0040805",
+            "url": "https://ven04528.service-now.com/nav_to.do?uri=incident.do?sys_id=69c2a1e6eb28d710b02df1b4cad0cd59",
+            "departments": [
+              "IT",
+              "Finance",
+              "Admin"
+            ]
+          }
+        },
+        {
+          "key": "settlement",
+          "label": "Calculate the final settlement",
+          "system": "Backend",
+          "status": "success",
+          "message": "Final settlement calculated: net payable INR 10,208.",
+          "startedAt": "2026-11-17T07:31:13.293036",
+          "finishedAt": "2026-11-17T07:31:13.324299",
+          "details": {
+            "monthlyGross": 204167,
+            "dailyRate": 6806,
+            "daysPaidInFinalMonth": 8,
+            "salaryPayable": 54444,
+            "leaveDays": 5,
+            "leaveEncashment": 17014,
+            "noticePeriodDays": 30,
+            "noticeDaysServed": 21,
+            "noticeShortfallDays": 9,
+            "noticeRecovery": 61250,
+            "netPayable": 10208,
+            "rules": [
+              "Monthly gross = annual CTC / 12; daily rate = monthly gross / 30.",
+              "Salary for the final month = daily rate x the day of the month of the last working day (max 30).",
+              "Leave encashment = unused leave days x the basic daily rate (basic = a share of the gross).",
+              "Notice shortfall = notice period days - days actually served; recovered at the daily rate.",
+              "Net payable = salary + leave encashment - notice recovery. Tax and statutory deductions are not included."
+            ]
+          }
+        },
+        {
+          "key": "relieving_letter",
+          "label": "Send the relieving letter",
+          "system": "E-mail",
+          "status": "success",
+          "message": "Relieving letter Relieving_Letter_Rahul_Suresh_Sharma_OFF-844762.pdf generated",
+          "startedAt": "2026-11-17T07:31:13.339919",
+          "finishedAt": "2026-11-17T07:31:26.961851",
+          "details": {
+            "filename": "Relieving_Letter_Rahul_Suresh_Sharma_OFF-844762.pdf",
+            "emailed": true,
+            "recipient": "nitin.bhujbal@automationedge.com",
+            "workflows": [
+              {
+                "workflowName": "HR Demo Send mail Offboarding",
+                "requestId": 3500915,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3500915",
+                "message": "Mail sent",
+                "response": {
+                  "message": "Mail sent",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "servicenow_close",
+          "label": "Close the ServiceNow ticket",
+          "system": "ServiceNow",
+          "status": "success",
+          "message": "Ticket INC0040803 resolved",
+          "startedAt": "2026-11-17T07:31:26.967264",
+          "finishedAt": "2026-11-17T07:31:27.689276",
+          "details": {}
+        }
+      ],
+      "pipelineStatus": "completed",
+      "relievingLetter": {
+        "filename": "Relieving_Letter_Rahul_Suresh_Sharma_OFF-844762.pdf",
+        "emailed": true,
+        "recipient": "nitin.bhujbal@automationedge.com",
+        "workflows": [
+          {
+            "workflowName": "HR Demo Send mail Offboarding",
+            "requestId": 3500915,
+            "status": "Complete",
+            "agent": "mahesh@mspevent-win-1",
+            "url": "https://t4.automationedge.com/#/workflowinstances/3500915",
+            "message": "Mail sent",
+            "response": {
+              "message": "Mail sent",
+              "error": null,
+              "currentStatus": null,
+              "outputParameters": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "OFF-293581",
+      "employeeId": "AE-948535",
+      "fullName": "Anjali Pawar",
+      "workEmail": "anjali.pawar@automationedge.ai",
+      "personalEmail": "anjali.pawar@example.com",
+      "department": "Engineering",
+      "jobTitle": "Lead Cloud Solutions Architect",
+      "manager": "Suresh Nair (Director of Cloud Infrastructure)",
+      "hardware": "Apple MacBook Pro M3 Max",
+      "annualCtc": 3600000,
+      "empNumber": 14,
+      "userPrincipalName": "anjali.pawar@automationedge.ai",
+      "reason": "Better opportunity",
+      "comments": "",
+      "resignationDate": "2026-11-16",
+      "lastWorkingDay": "2026-12-07",
+      "noticePeriodDays": 30,
+      "leaveBalanceDays": 5,
+      "status": "Completed",
+      "submittedAt": "2026-11-16T14:36:28.998125",
+      "approvedAt": "2026-11-16T14:37:01.005298",
+      "rejectedAt": null,
+      "completedAt": "2026-11-16T14:38:10.004584",
+      "intake": [
+        {
+          "key": "servicenow_ticket",
+          "label": "ServiceNow offboarding ticket",
+          "system": "ServiceNow",
+          "status": "success",
+          "message": "Ticket INC0040799 created",
+          "startedAt": "2026-11-16T14:36:29.028344",
+          "finishedAt": "2026-11-16T14:36:29.708001",
+          "details": {
+            "ticket": "INC0040799",
+            "sysId": "e98a359eeba85710b02df1b4cad0cd68",
+            "url": "https://ven04528.service-now.com/nav_to.do?uri=incident.do?sys_id=e98a359eeba85710b02df1b4cad0cd68"
+          }
+        },
+        {
+          "key": "exit_details",
+          "label": "Exit details workflow",
+          "system": "AutomationEdge",
+          "status": "success",
+          "message": "Exit details workflow completed (request #3496778)",
+          "startedAt": "2026-11-16T14:36:29.708001",
+          "finishedAt": "2026-11-16T14:36:36.157745",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo Get Exit Details",
+                "requestId": 3496778,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3496778",
+                "message": "Retrieved exit details.",
+                "response": {
+                  "message": "Retrieved exit details.",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "intakeStatus": "completed",
+      "pipeline": [
+        {
+          "key": "exit_approval",
+          "label": "Exit management approval",
+          "system": "AutomationEdge",
+          "status": "success",
+          "message": "Exit management approval workflow completed (request #3496780)",
+          "startedAt": "2026-11-16T14:37:01.035399",
+          "finishedAt": "2026-11-16T14:37:09.203094",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo Exit Management Approval",
+                "requestId": 3496780,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3496780",
+                "message": "Received Exit Management Approval",
+                "response": {
+                  "message": "Received Exit Management Approval",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "ad_disable",
+          "label": "Disable the Active Directory account",
+          "system": "AutomationEdge",
+          "status": "success",
+          "message": "Active Directory account disabled (request #3496781)",
+          "startedAt": "2026-11-16T14:37:09.203094",
+          "finishedAt": "2026-11-16T14:37:21.449946",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo AD user disable",
+                "requestId": 3496781,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3496781",
+                "message": "User 'Anjali.Pawar' Deleted in AD successfully.",
+                "response": {
+                  "message": "User 'Anjali.Pawar' Deleted in AD successfully.",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": [
+                    {
+                      "name": "UserDelete_Status.xlsx",
+                      "value": "4462c18d-31c7-4fee-b978-10852393ab26",
+                      "type": "File",
+                      "order": 1,
+                      "secret": false,
+                      "optional": false,
+                      "displayName": "UserDelete_Status.xlsx",
+                      "extension": "xlsx",
+                      "poolCredential": false
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "o365_block",
+          "label": "Block the Microsoft 365 account",
+          "system": "Microsoft 365",
+          "status": "success",
+          "message": "anjali.pawar@automationedge.ai: sign-in blocked, sessions revoked, 0 licence(s) removed",
+          "startedAt": "2026-11-16T14:37:21.456983",
+          "finishedAt": "2026-11-16T14:37:30.576286",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo O365 User Offboarding",
+                "requestId": 3496782,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3496782",
+                "message": "O365 User Offboarding Completed",
+                "response": {
+                  "message": "O365 User Offboarding Completed",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ],
+            "userId": "8d9bca6d-f52d-48e0-b51e-f8035d01f728",
+            "displayName": "Anjali Pawar",
+            "signInBlocked": true,
+            "sessionsRevoked": true,
+            "licencesRemoved": 0,
+            "adminUrl": "https://portal.azure.com/#view/Microsoft_AAD_UsersAndTenants/UserProfileMenuBlade/~/overview/userId/8d9bca6d-f52d-48e0-b51e-f8035d01f728"
+          }
+        },
+        {
+          "key": "hrm_terminate",
+          "label": "End the employment in OrangeHRM",
+          "system": "OrangeHRM",
+          "status": "success",
+          "message": "Employment ended on 2026-12-07 (OrangeHRM #14)",
+          "startedAt": "2026-11-16T14:37:30.576286",
+          "finishedAt": "2026-11-16T14:37:49.892904",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo Terminate emp OrangeHRM",
+                "requestId": 3496783,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3496783",
+                "message": "Employee Terminated Successfully...",
+                "response": {
+                  "message": "Employee Terminated Successfully...",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ],
+            "empNumber": 14,
+            "terminationDate": "2026-12-07",
+            "profileUrl": "https://min-song-rapid-blocked.trycloudflare.com/orangehrm/web/index.php/pim/viewPersonalDetails/empNumber/14"
+          }
+        },
+        {
+          "key": "asset_return",
+          "label": "Raise the asset-return ticket",
+          "system": "ServiceNow",
+          "status": "success",
+          "message": "Asset-return ticket INC0040800 created",
+          "startedAt": "2026-11-16T14:37:49.898600",
+          "finishedAt": "2026-11-16T14:37:56.738351",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo Asset Return Request",
+                "requestId": 3496784,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3496784",
+                "message": "Requested For Asset Return",
+                "response": {
+                  "message": "Requested For Asset Return",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ],
+            "ticket": "INC0040800",
+            "url": "https://ven04528.service-now.com/nav_to.do?uri=incident.do?sys_id=36da31deeba85710b02df1b4cad0cd03",
+            "asset": "Apple MacBook Pro M3 Max"
+          }
+        },
+        {
+          "key": "clearances",
+          "label": "Raise the department clearances",
+          "system": "ServiceNow",
+          "status": "success",
+          "message": "Clearance ticket INC0040801 created for IT, Finance, Admin",
+          "startedAt": "2026-11-16T14:37:56.738351",
+          "finishedAt": "2026-11-16T14:38:03.605492",
+          "details": {
+            "workflows": [
+              {
+                "workflowName": "HR Demo Exit Clearance",
+                "requestId": 3496785,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3496785",
+                "message": "Exit Clearance has been completed successfully",
+                "response": {
+                  "message": "Exit Clearance has been completed successfully",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ],
+            "ticket": "INC0040801",
+            "url": "https://ven04528.service-now.com/nav_to.do?uri=incident.do?sys_id=90ea31deeba85710b02df1b4cad0cd57",
+            "departments": [
+              "IT",
+              "Finance",
+              "Admin"
+            ]
+          }
+        },
+        {
+          "key": "settlement",
+          "label": "Calculate the final settlement",
+          "system": "Backend",
+          "status": "success",
+          "message": "Final settlement calculated: net payable INR 5,000.",
+          "startedAt": "2026-11-16T14:38:03.605492",
+          "finishedAt": "2026-11-16T14:38:03.622026",
+          "details": {
+            "monthlyGross": 300000,
+            "dailyRate": 10000,
+            "daysPaidInFinalMonth": 7,
+            "salaryPayable": 70000,
+            "leaveDays": 5,
+            "leaveEncashment": 25000,
+            "noticePeriodDays": 30,
+            "noticeDaysServed": 21,
+            "noticeShortfallDays": 9,
+            "noticeRecovery": 90000,
+            "netPayable": 5000,
+            "rules": [
+              "Monthly gross = annual CTC / 12; daily rate = monthly gross / 30.",
+              "Salary for the final month = daily rate x the day of the month of the last working day (max 30).",
+              "Leave encashment = unused leave days x the basic daily rate (basic = a share of the gross).",
+              "Notice shortfall = notice period days - days actually served; recovered at the daily rate.",
+              "Net payable = salary + leave encashment - notice recovery. Tax and statutory deductions are not included."
+            ]
+          }
+        },
+        {
+          "key": "relieving_letter",
+          "label": "Send the relieving letter",
+          "system": "E-mail",
+          "status": "success",
+          "message": "Relieving letter Relieving_Letter_Anjali_Pawar_OFF-293581.pdf generated",
+          "startedAt": "2026-11-16T14:38:03.636583",
+          "finishedAt": "2026-11-16T14:38:09.214954",
+          "details": {
+            "filename": "Relieving_Letter_Anjali_Pawar_OFF-293581.pdf",
+            "emailed": true,
+            "recipient": "nitin.bhujbal@automationedge.com",
+            "workflows": [
+              {
+                "workflowName": "HR Demo Send mail Offboarding",
+                "requestId": 3496789,
+                "status": "Complete",
+                "agent": "mahesh@mspevent-win-1",
+                "url": "https://t4.automationedge.com/#/workflowinstances/3496789",
+                "message": "Mail sent",
+                "response": {
+                  "message": "Mail sent",
+                  "error": null,
+                  "currentStatus": null,
+                  "outputParameters": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "servicenow_close",
+          "label": "Close the ServiceNow ticket",
+          "system": "ServiceNow",
+          "status": "success",
+          "message": "Ticket INC0040799 resolved",
+          "startedAt": "2026-11-16T14:38:09.230001",
+          "finishedAt": "2026-11-16T14:38:09.979969",
+          "details": {}
+        }
+      ],
+      "pipelineStatus": "completed",
+      "relievingLetter": {
+        "filename": "Relieving_Letter_Anjali_Pawar_OFF-293581.pdf",
+        "emailed": true,
+        "recipient": "nitin.bhujbal@automationedge.com",
+        "workflows": [
+          {
+            "workflowName": "HR Demo Send mail Offboarding",
+            "requestId": 3496789,
+            "status": "Complete",
+            "agent": "mahesh@mspevent-win-1",
+            "url": "https://t4.automationedge.com/#/workflowinstances/3496789",
+            "message": "Mail sent",
+            "response": {
+              "message": "Mail sent",
+              "error": null,
+              "currentStatus": null,
+              "outputParameters": null
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "OFF-350100",
       "employeeId": "AE-299597",
       "fullName": "Rohit Jindal",

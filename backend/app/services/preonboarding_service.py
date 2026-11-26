@@ -41,6 +41,7 @@ from app.schemas.preonboarding import (
     Verification,
     VerificationRow,
 )
+from app.services import mail_templates as mt
 from app.services.payroll.slips import COMPANY
 from app.services.preonboarding.checks import check_document
 from app.services.preonboarding.joining import make_joining_letter
@@ -365,11 +366,17 @@ class PreOnboardingService:
             self._require_status(candidate, PreStatus.OFFER_RELEASED, "be sent the offer")
             path, file_name = self.offer_path(candidate_id)
             recipient = to or candidate.email
-            body = (
-                f"<p>Dear {escape(candidate.full_name)},</p>"
-                f"<p>We are pleased to offer you the position of <b>{escape(candidate.designation)}</b> at {escape(COMPANY)}. "
-                f"Your offer letter ({escape(candidate.offer.letter_no)}) is attached. Please confirm that you accept it, and your date of joining, "
-                f"by replying to this e-mail.</p><p>We look forward to welcoming you.</p><p>Human Resources<br>{escape(COMPANY)}</p>"
+            body = mt.wrap(
+                f"{COMPANY} · Human Resources", "Welcome aboard, we have an offer for you",
+                f'<p style="margin:0;">Dear <b>{mt.esc(candidate.full_name)}</b>,</p>'
+                + mt.p(f"We are delighted to offer you the position of <b>{mt.esc(candidate.designation)}</b> at {mt.esc(COMPANY)}.", 14)
+                + '<div style="margin-top:18px;">'
+                + mt.highlight(f'&#128206; <b>Offer letter attached</b><br><span style="color:#78716c;">Reference {mt.esc(candidate.offer.letter_no)} (PDF)</span>')
+                + "</div>"
+                + mt.p("<b>Next step:</b> please reply to this e-mail to confirm that you accept the offer, along with your date of joining.", 18)
+                + mt.p("We look forward to welcoming you.", 18)
+                + mt.p(f"{mt.HR_SIGNOFF}{mt.esc(COMPANY)}", 14),
+                mt.CONFIDENTIAL_FOOTER,
             )
             self._gw.mailer.send(recipient, f"Your offer letter from {COMPANY}", body, path)  # raises if the e-mail is not set up or fails
 
@@ -397,11 +404,20 @@ class PreOnboardingService:
             path.write_bytes(content)
             recipient = to or candidate.email
             joining_on = candidate.joining_date.strftime("%d %B %Y")
-            body = (
-                f"<p>Dear {escape(candidate.full_name)},</p>"
-                f"<p>Your pre-onboarding is complete and your joining is confirmed for <b>{escape(joining_on)}</b>. "
-                f"Your joining instructions are attached: please read them and bring what they list.</p>"
-                f"<p>We look forward to welcoming you.</p><p>Human Resources<br>{escape(COMPANY)}</p>"
+            body = mt.wrap(
+                f"{COMPANY} · Human Resources", "Your joining is confirmed",
+                f'<p style="margin:0;">Dear <b>{mt.esc(candidate.full_name)}</b>,</p>'
+                + mt.p("Your pre-onboarding is complete. We will see you on:", 14)
+                + '<div style="margin-top:18px;">'
+                + mt.highlight(
+                    '<div style="font-size:12px;color:#78716c;text-transform:uppercase;letter-spacing:1px;">Date of joining</div>'
+                    f'<div style="font-size:24px;font-weight:bold;color:#ea580c;margin-top:4px;">{mt.esc(joining_on)}</div>',
+                    center=True,
+                )
+                + "</div>"
+                + mt.p("&#128206; Your joining instructions are attached. Please read them and bring the documents they list.", 18)
+                + mt.p(f"{mt.HR_SIGNOFF}{mt.esc(COMPANY)}", 18),
+                mt.CONFIDENTIAL_FOOTER,
             )
             self._gw.mailer.send(recipient, f"Your joining instructions from {COMPANY}", body, path)  # raises if the e-mail is not set up or fails
 

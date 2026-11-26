@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getUsage } from '../../api/admin';
 import { count, ROLE_LABEL, when } from './format';
+import SearchBox, { matches } from './SearchBox';
 
 const PERIODS = [
   { value: '', label: 'All time' },
@@ -13,6 +14,7 @@ export default function UsageTab({ onShowHistory }) {
   const [days, setDays] = useState('');
   const [rows, setRows] = useState(null);
   const [error, setError] = useState('');
+  const [search, setSearch] = useState('');
 
   useEffect(() => {
     let current = true;
@@ -22,6 +24,7 @@ export default function UsageTab({ onShowHistory }) {
     return () => { current = false; };
   }, [days]);
 
+  const shown = (rows ?? []).filter((r) => matches(search, r.username, r.fullName, r.role && ROLE_LABEL[r.role]));
   const total = (rows ?? []).reduce((sum, r) => ({ calls: sum.calls + r.calls, tokens: sum.tokens + r.totalTokens }), { calls: 0, tokens: 0 });
 
   return (
@@ -31,6 +34,7 @@ export default function UsageTab({ onShowHistory }) {
         <select id="usage-period" className="form-control admin-select" value={days} onChange={(e) => setDays(e.target.value)}>
           {PERIODS.map((p) => <option key={p.value} value={p.value}>{p.label}</option>)}
         </select>
+        <SearchBox id="usage-search" value={search} onChange={setSearch} placeholder="Search user…" />
         {rows && <span className="admin-note">{count(total.calls)} AI calls · {count(total.tokens)} tokens in total</span>}
       </div>
       {error && <div className="login-error" role="alert">{error}</div>}
@@ -42,7 +46,7 @@ export default function UsageTab({ onShowHistory }) {
               <tr><th>User</th><th>Role</th><th className="num">AI calls</th><th className="num">Input tokens</th><th className="num">Output tokens</th><th className="num">Total tokens</th><th>Last used</th><th></th></tr>
             </thead>
             <tbody>
-              {rows.map((r) => (
+              {shown.map((r) => (
                 <tr key={r.username}>
                   <td><strong>{r.fullName || r.username}</strong>{r.fullName && <div className="admin-sub">{r.username}</div>}</td>
                   <td>{r.role ? ROLE_LABEL[r.role] : '—'}{r.isActive === false && <span className="admin-sub"> · disabled</span>}</td>
@@ -54,7 +58,7 @@ export default function UsageTab({ onShowHistory }) {
                   <td><button type="button" className="btn btn-secondary" disabled={!r.calls} onClick={() => onShowHistory(r.username)}>History</button></td>
                 </tr>
               ))}
-              {rows.length === 0 && <tr><td colSpan={8} className="admin-note">No users yet.</td></tr>}
+              {shown.length === 0 && <tr><td colSpan={8} className="admin-note">{rows.length === 0 ? 'No users yet.' : 'No users match your search.'}</td></tr>}
             </tbody>
           </table>
         </div>

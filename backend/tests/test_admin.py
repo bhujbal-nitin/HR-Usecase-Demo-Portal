@@ -64,8 +64,9 @@ class FakeUsage:
             r["total_tokens"] += c.total_tokens
         return list(rows.values())
 
-    def history(self, username, limit, offset):
-        mine = [c for c in self.calls if not username or c.username.lower() == username.lower()]
+    def history(self, username, limit, offset, search=None):
+        mine = [c for c in self.calls if (not username or c.username.lower() == username.lower())
+                and (not search or search.lower() in f"{c.username} {c.feature} {c.model}".lower())]
         rows = [
             {"id": i, "username": c.username, "feature": c.feature, "model": c.model, "input_tokens": c.input_tokens,
              "output_tokens": c.output_tokens, "total_tokens": c.total_tokens, "created_at": datetime(2026, 11, 13, 10, i, tzinfo=UTC)}
@@ -93,8 +94,9 @@ class FakeRuns:
         row.update(ended_at=row["started_at"].replace(minute=row["started_at"].minute + 3), outcome=outcome, detail=detail or None)
         return True
 
-    def history(self, username, agent, limit, offset):
-        mine = [r for r in reversed(self.rows) if (not username or r["username"].lower() == username.lower()) and (not agent or r["agent"] == agent)]
+    def history(self, username, agent, limit, offset, search=None):
+        mine = [r for r in reversed(self.rows) if (not username or r["username"].lower() == username.lower()) and (not agent or r["agent"] == agent)
+                and (not search or search.lower() in f"{r['username']} {r['agent']} {r.get('detail') or ''}".lower())]
         return mine[offset:offset + limit], len(mine)
 
 
@@ -555,8 +557,8 @@ def test_approving_makes_a_normal_user_and_e_mails_the_login(portal):
     user = portal.users.get("carol.dsouza@example.com")
     assert (user.role, user.access_type, user.access_days, user.full_name) == ("user", "days", 13, "Carol Dsouza")
     to, _, body = portal.mail.sent[0]
-    assert to == "carol.dsouza@example.com" and "User name: <b>carol.dsouza@example.com</b>" in body
-    password = body.split("Password: <b>")[1].split("</b>")[0]
+    assert to == "carol.dsouza@example.com" and "carol.dsouza@example.com" in body and "13 days" in body
+    password = body.split("Temporary password</div>")[1].split(">")[1].split("<")[0]
     assert portal.post("/api/auth/login", json={"username": "carol.dsouza@example.com", "password": password}).status_code == 200
     sign_in(portal, "alice")
     assert portal.post("/api/admin/access-requests/1/approve", json={}).status_code == 409  # decided once
@@ -582,7 +584,7 @@ def test_the_e_mailed_password_has_to_be_changed_at_the_first_sign_in(portal):
     ask(portal)
     sign_in(portal, "alice")
     portal.post("/api/admin/access-requests/1/approve", json={})
-    password = portal.mail.sent[0][2].split("Password: <b>")[1].split("</b>")[0]
+    password = portal.mail.sent[0][2].split("Temporary password</div>")[1].split(">")[1].split("<")[0]
     assert portal.users.get("carol.dsouza@example.com").must_change_password is True
     assert portal.post("/api/auth/login", json={"username": "carol.dsouza@example.com", "password": password}).status_code == 200
     assert portal.get("/api/auth/me").json()["mustChangePassword"] is True

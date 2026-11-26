@@ -27,3 +27,11 @@ Thumbs.db
 # Google service-account key (never commit)
 backend/credentials/
 *service-account*.json
+
+# Server logs
+backend/logs/
+backend/*.log
+
+# Uploaded candidate/employee documents (keep out of git)
+backend/data/uploads/
+backend/data/preonboarding/

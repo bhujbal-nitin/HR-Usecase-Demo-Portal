@@ -95,6 +95,9 @@ class OrangeHRMClient(LeaveAttendanceMixin, PayrollMixin, ClaimMixin):
                       "password": self._s.hrms_admin_password.get_secret_value()},
                 headers={"Referer": login_url},
                 timeout=15,
+                # Don't follow the post-login redirect: behind a tunnel OrangeHRM points it at its internal
+                # address (e.g. http://10.41.5.39:8099), which is unreachable. The cookie is already set; the probe checks it.
+                allow_redirects=False,
             )
             probe = session.get(f"{self.base_url}/web/index.php/api/v2/pim/employees?limit=1", timeout=15)
         except requests.RequestException as exc:

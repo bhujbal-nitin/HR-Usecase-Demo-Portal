@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import SearchBox from './SearchBox';
 import { getDemoRuns, getUsage } from '../../api/admin';
 import { AGENTS, AGENT_BY_ID } from '../agents/data/agentRegistry';
 import { count, when } from './format';
@@ -24,16 +25,23 @@ export default function DemoRunsTab() {
   const [page, setPage] = useState(0);
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
+  const [search, setSearch] = useState('');
+  const [q, setQ] = useState(''); // the search sent to the server, a moment after typing stops
+
+  useEffect(() => {
+    const t = setTimeout(() => { setQ(search.trim()); setPage(0); }, 300);
+    return () => clearTimeout(t);
+  }, [search]);
 
   useEffect(() => { getUsage().then((rows) => setNames(rows.map((r) => r.username))).catch(() => {}); }, []);
 
   useEffect(() => {
     let current = true;
-    getDemoRuns({ username, agent, limit: PAGE, offset: page * PAGE })
+    getDemoRuns({ username, agent, q, limit: PAGE, offset: page * PAGE })
       .then((result) => { if (current) { setData(result); setError(''); } })
       .catch((e) => { if (current) setError(e.message); });
     return () => { current = false; };
-  }, [username, agent, page]);
+  }, [username, agent, page, q]);
 
   const pages = data ? Math.max(1, Math.ceil(data.total / PAGE)) : 1;
 
@@ -50,6 +58,7 @@ export default function DemoRunsTab() {
           <option value="">All demos</option>
           {AGENTS.map((a) => <option key={a.id} value={a.id}>{a.catalogName ?? a.name}</option>)}
         </select>
+        <SearchBox id="runs-search" value={search} onChange={setSearch} placeholder="Search user, demo or result…" />
         {data && <span className="admin-note">{count(data.total)} demo runs</span>}
       </div>
       {error && <div className="login-error" role="alert">{error}</div>}

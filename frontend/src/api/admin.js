@@ -16,13 +16,13 @@ export const rejectAccessRequest = (id) => api.post(`/admin/access-requests/${id
 export const getUsage = (days) => api.get(`/admin/usage${days ? `?days=${days}` : ''}`);
 
 /** { items: [{ id, username, feature, model, inputTokens, outputTokens, totalTokens, at }], total } */
-export const getUsageHistory = ({ username, limit = 25, offset = 0 } = {}) => {
-  const query = new URLSearchParams({ limit, offset, ...(username ? { username } : {}) });
+export const getUsageHistory = ({ username, q, limit = 25, offset = 0 } = {}) => {
+  const query = new URLSearchParams({ limit, offset, ...(username ? { username } : {}), ...(q ? { q } : {}) });
   return api.get(`/admin/usage/history?${query}`);
 };
 
 /** { items: [{ id, username, agent, mode, manual, startedAt, endedAt, seconds, outcome, detail }], total }: every demo run, newest first. */
-export const getDemoRuns = ({ username, agent, limit = 25, offset = 0 } = {}) => {
-  const query = new URLSearchParams({ limit, offset, ...(username ? { username } : {}), ...(agent ? { agent } : {}) });
+export const getDemoRuns = ({ username, agent, q, limit = 25, offset = 0 } = {}) => {
+  const query = new URLSearchParams({ limit, offset, ...(username ? { username } : {}), ...(agent ? { agent } : {}), ...(q ? { q } : {}) });
   return api.get(`/admin/demo-runs?${query}`);
 };
