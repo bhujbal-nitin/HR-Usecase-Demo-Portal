@@ -1,0 +1,30 @@
+/* Target Systems: look-alike ServiceNow and Active Directory pages */
+.target-page { display: flex; flex-direction: column; gap: 0.85rem; padding: 1.25rem 1.5rem; }
+.target-bar { display: flex; align-items: center; gap: 0.9rem; padding: 0.9rem 1.1rem; border-radius: 12px; color: #fff; }
+.target-sn .target-bar { background: linear-gradient(135deg, #293e40, #3b5f58); }
+.target-ad .target-bar { background: linear-gradient(135deg, #0b3a6e, #1a64b0); }
+.target-logo { width: 42px; height: 42px; border-radius: 10px; background: rgba(255, 255, 255, 0.16); display: grid; place-items: center; font-size: 1.2rem; }
+.target-sn .target-logo { background: #81b5a1; color: #1d2f30; }
+.target-bar-text { flex: 1; display: flex; flex-direction: column; }
+.target-bar-text h2 { margin: 0; font-size: 1.15rem; }
+.target-bar-text span { font-size: 0.82rem; opacity: 0.85; }
+.target-toolbar { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.target-select { width: auto; min-width: 140px; }
+.target-search { flex: 1; min-width: 200px; max-width: 360px; }
+.target-count { margin-left: auto; font-size: 0.82rem; color: var(--text-dim); }
+.target-error { padding: 0.6rem 0.9rem; border-radius: 8px; background: rgba(244, 63, 94, 0.12); color: var(--accent-rose); }
+.target-table-wrap { overflow-x: auto; border: 1px solid var(--border-color, rgba(128, 128, 128, 0.25)); border-radius: 10px; }
+.target-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+.target-table th { text-align: left; padding: 0.6rem 0.8rem; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-dim); border-bottom: 1px solid rgba(128, 128, 128, 0.25); white-space: nowrap; }
+.target-table td { padding: 0.6rem 0.8rem; border-bottom: 1px solid rgba(128, 128, 128, 0.14); vertical-align: top; }
+.target-row { cursor: pointer; }
+.target-row:hover { background: rgba(128, 128, 128, 0.08); }
+.target-num { font-weight: 600; color: #1a7f6b; white-space: nowrap; }
+.target-detail td { background: rgba(128, 128, 128, 0.07); font-size: 0.82rem; line-height: 1.6; }
+.target-sub { font-size: 0.74rem; color: var(--text-dim); }
+.target-empty { text-align: center; padding: 2rem !important; color: var(--text-dim); }
+.target-pill { display: inline-block; padding: 0.12rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+.target-pill-good { background: rgba(16, 185, 129, 0.16); color: #0f9d6e; }
+.target-pill-bad { background: rgba(244, 63, 94, 0.16); color: #e11d48; }
+.target-pill-busy { background: rgba(245, 158, 11, 0.18); color: #b97309; }
+.target-pill-idle { background: rgba(128, 128, 128, 0.2); color: var(--text-dim); }

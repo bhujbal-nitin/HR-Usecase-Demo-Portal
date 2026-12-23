@@ -43,6 +43,7 @@ from app.services.offboarding.relieving_letter_service import RelievingLetterSer
 from app.services.offboarding.steps import OffboardingGateways
 from app.services.offboarding_service import OffboardingService
 from app.services.onboarding_service import OnboardingService
+from app.services.target_systems import TargetSystemsService
 from app.services.payroll_service import PayrollService
 from app.services.preonboarding_service import PreOnboardingGateways, PreOnboardingService
 from app.services.reimbursement.bill_reader import BillReader
@@ -62,6 +63,7 @@ class Container:
     repository: EmployeeRepository
     task_queue: TaskQueue
     onboarding: OnboardingService
+    target_systems: TargetSystemsService
     offboarding: OffboardingService
     leave: LeaveService
     payroll: PayrollService
@@ -163,6 +165,7 @@ def build_container(settings: Settings | None = None) -> Container:
         repository=repository,
         task_queue=task_queue,
         onboarding=onboarding,
+        target_systems=TargetSystemsService(onboarding, preonboarding, offboarding),
         offboarding=offboarding,
         leave=leave,
         payroll=payroll,

@@ -10,7 +10,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 
-from app.api.routes import admin, auth, demo_runs, documents, employees, hr_policy, hrms, leave, offboardings, payroll, preonboarding, reimbursement, system
+from app.api.routes import admin, auth, demo_runs, documents, employees, hr_policy, hrms, leave, target_systems, offboardings, payroll, preonboarding, reimbursement, system
 from app.api.routes.auth import COOKIE as AUTH_COOKIE
 from app.container import Container, build_container
 from app.core.config import BACKEND_DIR, Settings, get_settings
@@ -103,6 +103,7 @@ def create_app(settings: Settings | None = None, container: Container | None = N
     app.include_router(hr_policy.router, prefix="/api")
     app.include_router(preonboarding.router, prefix="/api")
     app.include_router(hrms.router, prefix="/api")
+    app.include_router(target_systems.router, prefix="/api")
 
     _serve_built_frontend(app)
     return app

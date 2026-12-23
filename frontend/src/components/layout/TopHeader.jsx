@@ -6,15 +6,17 @@ const TITLES = {
   '/agent-demo': 'Onboarding Agent Demo',
   '/approvals': 'Approvals & Provisioning',
   '/admin': 'Admin',
+  '/guide': 'User Guide',
+  '/simulated/ad': 'Target Systems · Active Directory',
+  '/simulated/servicenow': 'Target Systems · ServiceNow',
   '/sample-files/onboarding': 'Sample Files · Onboarding',
   '/sample-files/reimbursement': 'Sample Files · Reimbursement',
 };
 
 export default function TopHeader({ onToggleSidebar, collapsed }) {
-  const { theme, setTheme, cycleTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
-  const current = THEMES.find((t) => t.id === theme) ?? THEMES[0];
 
   // Back goes to the previous page; if the portal was opened straight on this page there is none, so it goes to the catalog.
   const goBack = () => (location.key === 'default' ? navigate('/') : navigate(-1));
@@ -57,9 +59,6 @@ export default function TopHeader({ onToggleSidebar, collapsed }) {
             <i className="fa-solid fa-sun" aria-hidden="true"></i>
             <i className="fa-solid fa-moon" aria-hidden="true"></i>
             <span className="mode-knob"></span>
-          </button>
-          <button type="button" className="theme-toggle-btn" onClick={cycleTheme} title="Cycle palette theme" aria-label="Cycle palette theme">
-            <i className={`fa-solid ${current.icon}`}></i>
           </button>
         </div>
       </div>

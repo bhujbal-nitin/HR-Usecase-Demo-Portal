@@ -84,6 +84,7 @@ export default function Sidebar({ open, onNavigate, health, backendUp }) {
         <Tab to="/" end featured icon="fa-wand-magic-sparkles" title="AI Agents" subtitle="7 Interactive Demos" badge="Live" onNavigate={onNavigate} />
 
         <Tab to="/agent-demo" icon="fa-comments" title="Agent Demo" subtitle="WhatsApp journey" onNavigate={onNavigate} />
+        <Tab to="/guide" icon="fa-book-open" title="User Guide" subtitle="How to use the portal" onNavigate={onNavigate} />
 
         <div className="sidebar-section-title">ONBOARDING</div>
         <Tab
@@ -102,8 +103,12 @@ export default function Sidebar({ open, onNavigate, health, backendUp }) {
           <Tab to="/sample-files/reimbursement" icon="fa-file-invoice-dollar" title="Reimbursement" subtitle="9 sample bills" onNavigate={onNavigate} />
         </TabGroup>
 
-        <div className="sidebar-section-title">SIMULATED APPLICATIONS</div>
-        <Tab to="/simulated/hrms" icon="fa-building-user" title="HRMS" subtitle="HR management system" onNavigate={onNavigate} />
+        <div className="sidebar-section-title">TARGET SYSTEMS</div>
+        <TabGroup icon="fa-bullseye" title="Target Systems" subtitle="Where the demos act" prefix="/simulated">
+          <Tab to="/simulated/hrms" icon="fa-building-user" title="HRMS" subtitle="HR management system" onNavigate={onNavigate} />
+          <Tab to="/simulated/ad" icon="fa-users-gear" title="AD User Creation" subtitle="User accounts" onNavigate={onNavigate} />
+          <Tab to="/simulated/servicenow" icon="fa-headset" title="ServiceNow" subtitle="Requests & tickets" onNavigate={onNavigate} />
+        </TabGroup>
 
         {canSeeAdmin && (
           <>
