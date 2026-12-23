@@ -10,7 +10,7 @@ const SECTIONS = [
   ...AGENTS.map((a) => ({ id: a.id, label: a.title.replace(' Agent', ''), sub: true })),
   { id: 'approvals', label: 'Approvals page' },
   { id: 'samples', label: 'Sample files' },
-  { id: 'hrms', label: 'HRMS' },
+  { id: 'targets', label: 'Target systems' },
   { id: 'tips', label: 'Tips and questions' },
 ];
 
@@ -84,6 +84,7 @@ export default function GuidePage() {
                   <tr><td><b>Approvals</b></td><td>Where HR and managers approve or reject requests. A number shows how many are waiting.</td></tr>
                   <tr><td><b>Sample Files</b></td><td>Ready-made documents and bills to use in the demos.</td></tr>
                   <tr><td><b>HRMS</b></td><td>The HR system built into the portal that the agents read and write.</td></tr>
+                  <tr><td><b>Target Systems</b></td><td>Pages that show what the agents did in HRMS, Active Directory, Microsoft 365 and ServiceNow.</td></tr>
                   <tr><td><b>User Guide</b></td><td>This page.</td></tr>
                 </tbody>
               </table>
@@ -127,7 +128,7 @@ export default function GuidePage() {
               </table>
             </div>
             <p>Your remaining time is shown in the menu under your name. It turns amber when 3 days or fewer are left and red when your access has ended. When it ends you can no longer sign in; ask an administrator to extend it.</p>
-            <p className="ug-note"><b>Roles.</b> Everyone who signs in can run the demos, use Approvals, Sample Files and the HRMS, and change their own password. Administrators also see an Admin menu, which this guide does not cover.</p>
+            <p className="ug-note"><b>Roles.</b> Everyone who signs in can run the demos, use Approvals, Sample Files and Target Systems, and change their own password. Administrators also see an Admin menu, which this guide does not cover.</p>
           </Section>
 
           <Section id="demos" title="Running a demo" icon="fa-play">
@@ -217,7 +218,9 @@ export default function GuidePage() {
             <Shot name="samples-pre.jpg" caption="Sample Files, Pre-Onboarding." />
           </Section>
 
-          <Section id="hrms" title="HRMS" icon="fa-building-user">
+          <Section id="targets" title="Target systems" icon="fa-bullseye">
+            <p>Open <b>Target Systems</b> in the menu to see the places where the agents do their work. It holds four pages: HRMS, AD User Creation, O365 User Creation and ServiceNow. They let you check, after a demo, that the work really landed. The last three are read-only: they only show what the demos have already done, and nothing on them can be changed.</p>
+            <h3>HRMS</h3>
             <p>The HRMS in the menu is the HR management system built into the portal. The agents read and write it exactly as they would a real HR system, so a demo never depends on an outside system being available. It has its own sign-in, which is filled in for you on its login page.</p>
             <Shot name="hrms-home.jpg" caption="The HRMS dashboard with quick launch buttons." />
             <ul>
@@ -228,6 +231,17 @@ export default function GuidePage() {
             </ul>
             <Shot name="hrms-pim.jpg" caption="PIM: the employee list." />
             <p>The first time it opens, it is filled from the portal&apos;s own employee records, so the people in the demos are already there.</p>
+
+            <h3>AD User Creation</h3>
+            <p>Lists the user accounts created in Active Directory by the onboarding demo: display name, sign-in name, department, job title, manager, when the account was created and, for people who have left, when it was disabled. The Account column shows Enabled, Disabled, Waiting, Failed or Skipped. Use the filter and search box at the top to find a person.</p>
+
+            <h3>O365 User Creation</h3>
+            <p>Lists the Microsoft 365 mailbox accounts created by the onboarding demo, with the user principal name (the sign-in e-mail), department, job title and created time. When the offboarding demo blocks a person&apos;s sign-in, the account turns to Disabled and the date appears in the Sign-in blocked column.</p>
+
+            <h3>ServiceNow</h3>
+            <p>Lists the requests and tickets the demos have raised: onboarding requests and items, laptop tickets, pre-onboarding requests, and the offboarding, asset-return and no-dues tickets. Each row shows the ticket number, type, description, person, state, which demo it came from and when it was opened. Click a row to see more detail, and use the type filter or search to narrow the list.</p>
+
+            <p className="ug-note"><b>Tip.</b> After running a demo, open the matching page and press <b>Refresh</b> to see the new ticket or account. The pages show the demos&apos; own records, so they are filled only after you have run the demos.</p>
           </Section>
 
           <Section id="tips" title="Tips and questions" icon="fa-circle-question">
