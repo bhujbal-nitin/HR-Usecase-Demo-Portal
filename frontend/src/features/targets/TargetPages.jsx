@@ -119,6 +119,53 @@ function FragmentRow({ row, open, onToggle }) {
   );
 }
 
+export function Office365Page() {
+  const { rows, error, load } = useList('/target-systems/office365');
+  const [state, setState] = useState('All');
+  const [search, setSearch] = useState('');
+
+  const shown = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return (rows || []).filter((r) => (state === 'All' || r.state === state)
+      && (!q || `${r.name} ${r.upn} ${r.department}`.toLowerCase().includes(q)));
+  }, [rows, state, search]);
+
+  return (
+    <Frame
+      brand="o365" icon="fa-envelope" title="Microsoft 365" intro="Mailbox accounts created and blocked by the demos"
+      count={rows ? `${shown.length} of ${rows.length} accounts` : 'Loading…'} onRefresh={load} error={error}
+      filters={(
+        <>
+          <select className="form-control target-select" value={state} onChange={(e) => setState(e.target.value)} aria-label="Account state">
+            {['All', 'Enabled', 'Disabled', 'Waiting', 'Failed', 'Skipped'].map((t) => <option key={t}>{t}</option>)}
+          </select>
+          <input className="form-control target-search" placeholder="Search name, e-mail or department" value={search} onChange={(e) => setSearch(e.target.value)} />
+        </>
+      )}
+    >
+      <table className="target-table">
+        <thead>
+          <tr><th>Display name</th><th>User principal name</th><th>Department</th><th>Job title</th><th>Account</th><th>Created</th><th>Sign-in blocked</th></tr>
+        </thead>
+        <tbody>
+          {shown.map((r) => (
+            <tr key={r.id} title={r.message}>
+              <td><strong>{r.name}</strong><div className="target-sub">{r.id}</div></td>
+              <td>{r.upn}</td>
+              <td>{r.department}</td>
+              <td>{r.title}</td>
+              <td><Pill state={r.state} /></td>
+              <td>{when(r.createdOn)}</td>
+              <td>{when(r.disabledOn)}</td>
+            </tr>
+          ))}
+          {rows && shown.length === 0 && <tr><td colSpan={7} className="target-empty">No accounts yet. Run the onboarding demo and they appear here.</td></tr>}
+        </tbody>
+      </table>
+    </Frame>
+  );
+}
+
 export function ActiveDirectoryPage() {
   const { rows, error, load } = useList('/target-systems/active-directory');
   const [state, setState] = useState('All');

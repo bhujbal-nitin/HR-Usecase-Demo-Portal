@@ -107,6 +107,7 @@ export default function Sidebar({ open, onNavigate, health, backendUp }) {
         <TabGroup icon="fa-bullseye" title="Target Systems" subtitle="Where the demos act" prefix="/simulated">
           <Tab to="/simulated/hrms" icon="fa-building-user" title="HRMS" subtitle="HR management system" onNavigate={onNavigate} />
           <Tab to="/simulated/ad" icon="fa-users-gear" title="AD User Creation" subtitle="User accounts" onNavigate={onNavigate} />
+          <Tab to="/simulated/o365" icon="fa-envelope" title="O365 User Creation" subtitle="Mailbox accounts" onNavigate={onNavigate} />
           <Tab to="/simulated/servicenow" icon="fa-headset" title="ServiceNow" subtitle="Requests & tickets" onNavigate={onNavigate} />
         </TabGroup>
 

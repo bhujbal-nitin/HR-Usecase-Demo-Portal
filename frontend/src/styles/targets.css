@@ -28,3 +28,4 @@
 .target-pill-bad { background: rgba(244, 63, 94, 0.16); color: #e11d48; }
 .target-pill-busy { background: rgba(245, 158, 11, 0.18); color: #b97309; }
 .target-pill-idle { background: rgba(128, 128, 128, 0.2); color: var(--text-dim); }
+.target-o365 .target-bar { background: linear-gradient(135deg, #7a2a0f, #d83b01); }

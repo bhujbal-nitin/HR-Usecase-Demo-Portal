@@ -37,3 +37,20 @@ def test_tickets_come_from_onboarding_records():
 def test_offboarded_account_shows_as_disabled():
     rows = TargetSystemsService(Onboarding(), Pre(), Off()).ad_accounts()
     assert rows[0]["state"] == "Disabled"
+
+
+def test_o365_account_blocked_after_offboarding():
+    class O(Onboarding):
+        def list_employees(self):
+            e = super().list_employees()[0]
+            e.pipeline = [_step("office365", "success", userPrincipalName="asha@x.com")]
+            return [e]
+
+    class F(Off):
+        def list_offboardings(self):
+            o = super().list_offboardings()[0]
+            o.work_email = "asha@x.com"
+            o.pipeline = [_step("o365_block", "success")]
+            return [o]
+
+    assert TargetSystemsService(O(), Pre(), F()).o365_accounts()[0]["state"] == "Disabled"

@@ -15,3 +15,8 @@ def servicenow(container: ContainerDep) -> list[dict]:
 @router.get("/active-directory")
 def active_directory(container: ContainerDep) -> list[dict]:
     return container.target_systems.ad_accounts()
+
+
+@router.get("/office365")
+def office365(container: ContainerDep) -> list[dict]:
+    return container.target_systems.o365_accounts()

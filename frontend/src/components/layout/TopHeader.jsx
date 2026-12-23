@@ -8,6 +8,7 @@ const TITLES = {
   '/admin': 'Admin',
   '/guide': 'User Guide',
   '/simulated/ad': 'Target Systems · Active Directory',
+  '/simulated/o365': 'Target Systems · Microsoft 365',
   '/simulated/servicenow': 'Target Systems · ServiceNow',
   '/sample-files/onboarding': 'Sample Files · Onboarding',
   '/sample-files/reimbursement': 'Sample Files · Reimbursement',

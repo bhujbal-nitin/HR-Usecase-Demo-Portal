@@ -113,3 +113,35 @@ class TargetSystemsService:
             })
         rows.sort(key=lambda r: r["createdOn"] or "", reverse=True)
         return rows
+
+    # ------------------------------------------------------------------ Office 365
+    def o365_accounts(self) -> list[dict]:
+        blocked = {}
+        for o in self._off.list_offboardings():
+            step = _step(o.pipeline, "o365_block")
+            if _ok(step):
+                blocked[(o.work_email or "").lower()] = step.finished_at
+        rows = []
+        for e in self._onboarding.list_employees():
+            step = _step(e.pipeline, "office365")
+            if step is None:
+                continue
+            upn = (step.details or {}).get("userPrincipalName") or e.email
+            workflow = next(iter((step.details or {}).get("workflows") or []), {})
+            if upn.lower() in blocked:
+                state, off = "Disabled", blocked[upn.lower()]
+            elif _ok(step):
+                state, off = "Enabled", None
+            elif step.status.value == "failed":
+                state, off = "Failed", None
+            elif step.status.value == "skipped":
+                state, off = "Skipped", None
+            else:
+                state, off = "Waiting", None
+            rows.append({
+                "id": e.id, "name": e.full_name, "upn": upn, "department": e.department, "title": e.job_title,
+                "state": state, "message": step.message or "", "createdOn": _iso(step.finished_at) if _ok(step) else None,
+                "disabledOn": _iso(off), "requestId": workflow.get("requestId"),
+            })
+        rows.sort(key=lambda r: r["createdOn"] or "", reverse=True)
+        return rows
