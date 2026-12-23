@@ -141,7 +141,9 @@ class TargetSystemsService:
             rows.append({
                 "id": e.id, "name": e.full_name, "upn": upn, "department": e.department, "title": e.job_title,
                 "state": state, "message": step.message or "", "createdOn": _iso(step.finished_at) if _ok(step) else None,
-                "disabledOn": _iso(off), "requestId": workflow.get("requestId"),
+                "disabledOn": _iso(off), "requestId": workflow.get("requestId"), "_sort": _iso(e.submitted_at) or "",
             })
-        rows.sort(key=lambda r: r["createdOn"] or "", reverse=True)
+        rows.sort(key=lambda r: r["createdOn"] or r["_sort"], reverse=True)
+        for r in rows:
+            r.pop("_sort")
         return rows

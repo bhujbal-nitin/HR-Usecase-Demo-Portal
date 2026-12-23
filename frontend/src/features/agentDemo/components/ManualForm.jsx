@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { getAutofillProfile } from '../../../api/system';
+import { SAMPLE_PEOPLE, joiningDate } from '../../sampleFiles/samplePeople';
 import { INITIAL_VALUES } from '../../onboarding/constants';
 import { validateField } from '../../onboarding/validation';
 import { MANUAL_FIELDS } from '../engine/manualJourney.jsx';
@@ -10,7 +10,6 @@ const START = Object.fromEntries(MANUAL_FIELDS.map(({ id }) => [id, INITIAL_VALU
 export default function ManualForm({ form, active, onSubmit }) {
   const [values, setValues] = useState(START);
   const [errors, setErrors] = useState({});
-  const [filling, setFilling] = useState(false);
 
   if (form.submitted) {
     return (
@@ -29,15 +28,11 @@ export default function ManualForm({ form, active, onSubmit }) {
     setErrors((current) => (current[id] ? { ...current, [id]: '' } : current));
   };
 
-  const fillSample = async () => {
-    setFilling(true);
-    try {
-      const profile = await getAutofillProfile();
-      setValues((current) => ({ ...current, ...Object.fromEntries(MANUAL_FIELDS.map(({ id }) => [id, profile[id] === undefined ? current[id] : String(profile[id])])) }));
-      setErrors({});
-    } finally {
-      setFilling(false);
-    }
+  // Always the first person on the Sample Files page, so the documents to attach are the ones listed there for that person.
+  const fillSample = () => {
+    const profile = { ...SAMPLE_PEOPLE[0].details, startDate: joiningDate() };
+    setValues((current) => ({ ...current, ...Object.fromEntries(MANUAL_FIELDS.map(({ id }) => [id, profile[id] === undefined ? current[id] : String(profile[id])])) }));
+    setErrors({});
   };
 
   const submit = (event) => {
@@ -73,7 +68,7 @@ export default function ManualForm({ form, active, onSubmit }) {
       ))}
       <div className="ad-flow-row ad-flow-actions">
         <button type="submit" className="ad-go" disabled={!active}>Submit</button>
-        <button type="button" className="ad-link" onClick={fillSample} disabled={!active || filling}>{filling ? 'Filling…' : 'Fill sample'}</button>
+        <button type="button" className="ad-link" onClick={fillSample} disabled={!active}>Fill sample</button>
       </div>
     </form>
   );

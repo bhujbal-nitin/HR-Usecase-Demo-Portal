@@ -270,10 +270,13 @@ class OrangeHRMClient(LeaveAttendanceMixin, PayrollMixin, ClaimMixin):
     def _find_emp_number(self, session: requests.Session, full_name: str) -> int:
         found = self._api(session, "GET", "pim/employees", params={"nameOrId": full_name, "limit": 10})
         wanted = " ".join(full_name.lower().split())
+        matches = []  # the list shows the newest first; a name lookup keeps picking the oldest profile, as it always has
         for item in found if isinstance(found, list) else []:
             parts = [item.get("firstName"), item.get("middleName"), item.get("lastName")]
             if " ".join(" ".join(p.strip() for p in parts if p and p.strip()).lower().split()) == wanted:
-                return item["empNumber"]
+                matches.append(item["empNumber"])
+        if matches:
+            return min(matches)
         raise ProfileNotFound(SYSTEM, f"no HRMS profile named {full_name} was found")
 
     def _termination_reason_id(self, session: requests.Session) -> int:

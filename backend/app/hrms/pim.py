@@ -94,6 +94,7 @@ def list_employees(state: dict, params) -> tuple[list[dict], dict]:
         if needle and needle not in " ".join(full_name(emp).lower().split()) and needle not in emp["employeeId"].lower():
             continue
         found.append(emp)
+    found.sort(key=lambda e: e["empNumber"], reverse=True)  # newest employee first
     rows, meta = paged(found, params)
     return [row(state, e) for e in rows], meta
 
