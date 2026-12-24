@@ -36,13 +36,16 @@ class Mailer:
             raise IntegrationError(SYSTEM, f"SMTP connection failed: {exc}") from exc
         return "Authenticated"
 
-    def send(self, to: str, subject: str, html_body: str, attachment: Path | None = None) -> None:
+    def send(self, to: str, subject: str, html_body: str, attachment: Path | None = None, bcc: str = "") -> None:
         if not self.is_configured():
             raise IntegrationNotConfiguredError(SYSTEM)
 
         message = EmailMessage()
         message["From"] = f"{self._s.smtp_sender_name} <{self._s.smtp_username}>"
-        message["To"] = to
+        if to:
+            message["To"] = to
+        if bcc:
+            message["Bcc"] = bcc  # send_message delivers to it but leaves it out of the sent copy
         message["Subject"] = subject
         message.set_content("This message requires an HTML-capable mail client.")
         message.add_alternative(html_body, subtype="html")

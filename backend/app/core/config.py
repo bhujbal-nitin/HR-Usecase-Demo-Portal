@@ -47,6 +47,9 @@ class Settings(BaseSettings):
     pg_schema: str = ""  # empty = the database's default schema; tests use a throw-away one
     # Who is e-mailed when someone asks for access on the login page (comma-separated; empty = nobody), and the portal's public address for the link in that e-mail.
     access_approver_emails: str = ""
+    # Requests from any e-mail domain other than automationedge.com / valuedx.com go to these people instead (To and Bcc, comma-separated).
+    other_domain_to_emails: str = ""
+    other_domain_bcc_emails: str = ""
     portal_url: str = ""  # e.g. https://s1.automationedge.com/hr
 
     # --- Where the records are kept ---------------------------------------

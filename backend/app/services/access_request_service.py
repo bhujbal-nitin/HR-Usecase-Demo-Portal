@@ -25,6 +25,7 @@ _EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 _PHONE = re.compile(r"^[0-9+()\-.\s]{6,30}$")
 PER_HOUR = 5  # sign-up requests one address (computer) may send in an hour
 MAX_PENDING = 200
+COMPANY_DOMAINS = {"automationedge.com", "valuedx.com"}  # requests from these keep going to ACCESS_APPROVER_EMAILS
 
 
 class TooManyRequests(AppError):
@@ -105,16 +106,30 @@ class AccessRequestService:
             logger.error("Access request from %s was not saved: %s", address, exc)
             raise SignupUnavailable("Your request could not be saved. Please try again later.") from exc
 
-    def _approvers(self) -> list[str]:
-        found = [a.strip() for a in re.split(r"[,;\s]+", self._settings.access_approver_emails) if a.strip()]
+    @staticmethod
+    def _addresses(text: str) -> list[str]:
+        found = [a.strip() for a in re.split(r"[,;\s]+", text) if a.strip()]
         return [a for a in dict.fromkeys(found) if _EMAIL.match(a)]
+
+    def _approvers(self) -> list[str]:
+        return self._addresses(self._settings.access_approver_emails)
+
+    @staticmethod
+    def _is_company_address(email: str) -> bool:
+        return email.rsplit("@", 1)[-1].lower() in COMPANY_DOMAINS
 
     def _notify_approvers(self, name: str, email: str, phone: str, country: str) -> None:
         """Tell the approvers named in ACCESS_APPROVER_EMAILS that a request is waiting. Never fails the request itself."""
-        approvers = self._approvers()
-        if not approvers or not self._mailer.is_configured():
+        if not self._mailer.is_configured():
             return
-        body = self._waiting_mail(name, email, phone, country, self._settings.portal_url.strip().rstrip("/"))
+        portal_url = self._settings.portal_url.strip().rstrip("/")
+        if not self._is_company_address(email):
+            self._notify_other_domain(name, email, phone, country, portal_url)
+            return
+        approvers = self._approvers()
+        if not approvers:
+            return
+        body = self._waiting_mail(name, email, phone, country, portal_url)
 
         def send_all() -> None:
             for to in approvers:
@@ -124,6 +139,22 @@ class AccessRequestService:
                     logger.warning("Approver note to %s was not sent: %s", to, exc)
 
         threading.Thread(target=send_all, daemon=True).start()
+
+    def _notify_other_domain(self, name: str, email: str, phone: str, country: str, portal_url: str) -> None:
+        """An e-mail from outside automationedge.com / valuedx.com: one mail to the OTHER_DOMAIN_TO_EMAILS people with OTHER_DOMAIN_BCC_EMAILS hidden."""
+        to = self._addresses(self._settings.other_domain_to_emails)
+        bcc = [a for a in self._addresses(self._settings.other_domain_bcc_emails) if a not in to]
+        if not to and not bcc:
+            return
+        body = self._waiting_mail(name, email, phone, country, portal_url, outside=True)
+
+        def send_once() -> None:
+            try:
+                self._mailer.send(", ".join(to), "New access request for the HR AI Agents portal", body, bcc=", ".join(bcc))
+            except Exception as exc:  # noqa: BLE001
+                logger.warning("Note about the request from %s was not sent: %s", email, exc)
+
+        threading.Thread(target=send_once, daemon=True).start()
 
     def pending_count(self) -> int:
         return sum(1 for r in self._store().list_all() if r["status"] == "pending")
@@ -200,9 +231,10 @@ class AccessRequestService:
         return mt.wrap("HR AI Agents · Demo Portal", "Your access is approved", body, mt.AUTO_FOOTER)
 
     @staticmethod
-    def _waiting_mail(name: str, email: str, phone: str, country: str, portal_url: str) -> str:
+    def _waiting_mail(name: str, email: str, phone: str, country: str, portal_url: str, outside: bool = False) -> str:
         body = (
             '<p style="margin:0 0 16px;">Someone has asked for access to the HR AI Agents portal.</p>'
+            + (mt.p("Note: this e-mail address is from outside automationedge.com and valuedx.com.") if outside else "")
             + mt.details([("Name", name), ("E-mail", email), ("Phone", phone), ("Country", country)])
             + (mt.button("Review request", f"{portal_url}/admin") if portal_url else "")
             + mt.p("Open the Admin page, choose the Access requests tab, then approve or reject it.", 6)

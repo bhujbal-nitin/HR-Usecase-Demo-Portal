@@ -137,10 +137,11 @@ class FakeMailer:
     def is_configured(self):
         return self.configured
 
-    def send(self, to, subject, html_body, attachment=None):
+    def send(self, to, subject, html_body, attachment=None, bcc=""):
         if not self.configured:
             raise IntegrationError("SMTP", "not configured")
         self.sent.append((to, subject, html_body))
+        self.bcc = bcc
 
 
 def person(name, role="user", active=True):
@@ -619,7 +620,7 @@ def test_approvers_are_e_mailed_and_the_waiting_count_is_shown(portal, settings)
     mail = FakeMailer()
     configured = settings.model_copy(update={"access_approver_emails": "a@x.com, b@x.com;not-an-address", "portal_url": "https://p.example/hr/"})
     service = AccessRequestService(configured, FakeRequests(), portal.users, portal.app.state.container.user_admin, mail)
-    service.submit("Carol Dsouza", "carol@example.com", "1.2.3.4", "+91 98765 43210", "India")
+    service.submit("Carol Dsouza", "carol@automationedge.com", "1.2.3.4", "+91 98765 43210", "India")
     for _ in range(50):
         if len(mail.sent) >= 2:
             break
@@ -639,3 +640,38 @@ def test_approvers_are_e_mailed_and_the_waiting_count_is_shown(portal, settings)
 def test_no_approvers_means_no_mail_and_the_request_still_saves(portal):
     assert ask(portal).status_code == 202
     assert portal.mail.sent == []
+
+
+def _wait_for(mail, count):
+    import time
+
+    for _ in range(50):
+        if len(mail.sent) >= count:
+            break
+        time.sleep(0.05)
+
+
+def test_other_domains_go_to_one_mail_with_the_bcc_list_and_company_domains_are_unchanged(portal, settings):
+    mail = FakeMailer()
+    configured = settings.model_copy(update={
+        "access_approver_emails": "a@x.com", "other_domain_to_emails": "t1@x.com, t2@x.com", "other_domain_bcc_emails": "b1@x.com;t1@x.com",
+    })
+    service = AccessRequestService(configured, FakeRequests(), portal.users, portal.app.state.container.user_admin, mail)
+
+    service.submit("Dev Rao", "dev@ValueDX.com", "1.1.1.1", "+91 98765 43210", "India")
+    _wait_for(mail, 1)
+    assert [m[0] for m in mail.sent] == ["a@x.com"]  # valuedx.com: the existing approvers, as before
+
+    mail.sent.clear()
+    service.submit("Zoe Lee", "zoe@outside.org", "1.1.1.2", "+1 202 555 0100", "United States")
+    _wait_for(mail, 1)
+    assert len(mail.sent) == 1 and mail.sent[0][0] == "t1@x.com, t2@x.com" and mail.bcc == "b1@x.com"
+    assert "outside automationedge.com and valuedx.com" in mail.sent[0][2] and "zoe@outside.org" in mail.sent[0][2]
+
+
+def test_other_domain_with_nobody_defined_sends_nothing_and_still_saves(portal, settings):
+    mail = FakeMailer()
+    configured = settings.model_copy(update={"access_approver_emails": "a@x.com"})
+    service = AccessRequestService(configured, FakeRequests(), portal.users, portal.app.state.container.user_admin, mail)
+    service.submit("Zoe Lee", "zoe@outside.org", "1.1.1.2", "+1 202 555 0100", "United States")
+    assert mail.sent == [] and service.pending_count() == 1
