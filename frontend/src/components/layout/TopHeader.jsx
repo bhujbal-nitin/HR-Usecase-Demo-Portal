@@ -7,6 +7,7 @@ const TITLES = {
   '/approvals': 'Approvals & Provisioning',
   '/admin': 'Admin',
   '/guide': 'User Guide',
+  '/system-status': 'System Status',
   '/simulated/ad': 'Target Systems · Active Directory',
   '/simulated/o365': 'Target Systems · Microsoft 365',
   '/simulated/servicenow': 'Target Systems · ServiceNow',

@@ -4,13 +4,11 @@ import { useAuth } from '../../context/AuthContext';
 import AccessRequestsTab from './AccessRequestsTab';
 import DemoRunsTab from './DemoRunsTab';
 import HistoryTab from './HistoryTab';
-import SystemsTab from './SystemsTab';
 import UsageTab from './UsageTab';
 import UsersTab from './UsersTab';
 import usePendingRequests from './usePendingRequests';
 
 const TABS = [
-  { id: 'systems', label: 'System Status', icon: 'fa-server' },
   { id: 'users', label: 'Users', icon: 'fa-users' },
   { id: 'requests', label: 'Access requests', icon: 'fa-user-clock' },
   { id: 'usage', label: 'Token usage', icon: 'fa-gauge-high' },
@@ -18,10 +16,10 @@ const TABS = [
   { id: 'demos', label: 'Demo history', icon: 'fa-list-check' },
 ];
 
-/** Admin: monitor live integrations, manage users, see AI token usage, and track demo runs. */
+/** Admin: manage users, see AI token usage, and track demo runs. */
 export default function AdminPage() {
   const { role, authEnabled } = useAuth();
-  const [tab, setTab] = useState('systems');
+  const [tab, setTab] = useState('users');
   const [historyUser, setHistoryUser] = useState('');
   const waiting = usePendingRequests(authEnabled && role === 'admin');
 
@@ -41,7 +39,6 @@ export default function AdminPage() {
           </button>
         ))}
       </div>
-      {tab === 'systems' && <SystemsTab />}
       {tab === 'users' && <UsersTab />}
       {tab === 'requests' && <AccessRequestsTab />}
       {tab === 'usage' && <UsageTab onShowHistory={showHistoryOf} />}

@@ -12,6 +12,7 @@ import OnboardingSamplesPage from './features/sampleFiles/OnboardingSamplesPage'
 import PreOnboardingSamplesPage from './features/sampleFiles/PreOnboardingSamplesPage';
 import ReimbursementSamplesPage from './features/sampleFiles/ReimbursementSamplesPage';
 import { ActiveDirectoryPage, Office365Page, ServiceNowPage } from './features/targets/TargetPages';
+import SystemStatusPage from './features/systemStatus/SystemStatusPage';
 import GuidePage from './features/guide/GuidePage';
 import AgentCatalog from './features/agents/AgentCatalog';
 import AgentDemoPage from './features/agentDemo/AgentDemoPage';
@@ -33,6 +34,7 @@ export default function App() {
               <Route index element={<AgentCatalog />} />
               <Route path="agent-demo/:agentId?" element={<AgentDemoPage />} />
               <Route path="guide" element={<GuidePage />} />
+              <Route path="system-status" element={<SystemStatusPage />} />
               <Route path="admin" element={<AdminPage />} />
               <Route path="approvals" element={<ApprovalsPage />} />
               <Route path="sample-files" element={<Navigate to="/sample-files/onboarding" replace />} />

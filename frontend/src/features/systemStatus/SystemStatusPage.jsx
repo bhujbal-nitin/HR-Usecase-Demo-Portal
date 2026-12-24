@@ -61,7 +61,8 @@ const SYSTEM_META = {
   },
 };
 
-export default function SystemsTab() {
+/** Which connected systems are live, which are down and which are not set up. Every signed-in user can see it and re-check a system. */
+export default function SystemStatusPage() {
   const { showToast } = useToast();
   const [healthData, setHealthData] = useState(null);
   const [loading, setLoading] = useState(true);

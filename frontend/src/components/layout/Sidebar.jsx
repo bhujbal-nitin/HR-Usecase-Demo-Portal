@@ -111,10 +111,13 @@ export default function Sidebar({ open, onNavigate, health, backendUp }) {
           <Tab to="/simulated/servicenow" icon="fa-headset" title="ServiceNow" subtitle="Requests & tickets" onNavigate={onNavigate} />
         </TabGroup>
 
+        <div className="sidebar-section-title">STATUS</div>
+        <Tab to="/system-status" icon="fa-server" title="System Status" subtitle="Which systems are live" onNavigate={onNavigate} />
+
         {canSeeAdmin && (
           <>
             <div className="sidebar-section-title">ADMIN</div>
-            <Tab to="/admin" icon="fa-user-shield" title="Admin" subtitle="System status & users" badge={waitingRequests > 0 ? waitingRequests : undefined} alert onNavigate={onNavigate} />
+            <Tab to="/admin" icon="fa-user-shield" title="Admin" subtitle="Users & requests" badge={waitingRequests > 0 ? waitingRequests : undefined} alert onNavigate={onNavigate} />
           </>
         )}
       </nav>
